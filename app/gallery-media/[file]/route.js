@@ -1,0 +1,25 @@
+import { signedIn } from '../../../lib/gallery-auth';
+import { readGallery, readImage } from '../../../lib/gallery-store';
+
+export const dynamic = 'force-dynamic';
+
+export async function GET(request, { params }) {
+  const { file } = await params;
+  const gallery = await readGallery();
+  const art = gallery.artworks.find((item) => item.image === file);
+  if (!art || (art.status !== 'published' && !(await signedIn()))) {
+    return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+
+  try {
+    const data = await readImage(art, new URL(request.url).searchParams.get('size') === 'thumb');
+    return new Response(data, { headers: {
+      'Content-Type': 'image/webp',
+      'X-Content-Type-Options': 'nosniff',
+      'Cache-Control': art.status === 'published' ? 'public, max-age=0, must-revalidate' : 'private, no-store',
+    } });
+  } catch (error) {
+    if (error.code === 'ENOENT') return new Response(null, { status: 404 });
+    throw error;
+  }
+}

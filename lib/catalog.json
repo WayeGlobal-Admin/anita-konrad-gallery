@@ -1,0 +1,322 @@
+[
+  {
+    "slug": "autumn-skyline",
+    "title": "Autumn Skyline",
+    "category": "Cityscapes",
+    "alt": "An autumn skyline reflected in water",
+    "src": "/artworks/autumn-skyline.webp",
+    "width": 2350,
+    "height": 1645,
+    "size": [
+      70,
+      100
+    ],
+    "technique": "Painted with metallic acrylic paint using a palette knife.",
+    "inspiration": "Born of imagination. The autumn skyline of a city finds its echo in the water.",
+    "credit": ""
+  },
+  {
+    "slug": "a-symbol-of-freedom",
+    "title": "A Symbol of Freedom",
+    "category": "Abstract",
+    "alt": "An abstract composition with torn netting",
+    "src": "/artworks/a-symbol-of-freedom.webp",
+    "width": 1679,
+    "height": 2350,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Acrylic paint, filler, netting and coffee substitute.",
+    "inspiration": "A torn net becomes a symbol of freedom.",
+    "credit": ""
+  },
+  {
+    "slug": "autumn-in-the-alps",
+    "title": "Autumn in the Alps",
+    "category": "Landscapes",
+    "alt": "An Alpine mountain landscape in autumn",
+    "src": "/artworks/autumn-in-the-alps.webp",
+    "width": 2350,
+    "height": 1645,
+    "size": [
+      70,
+      100
+    ],
+    "technique": "Mountain landscape painted with a palette knife; autumn leaves painted with metallic paint.",
+    "inspiration": "The Alps in autumn – the season finds its expression in the landscape.",
+    "credit": ""
+  },
+  {
+    "slug": "colours-in-motion",
+    "title": "Colours in Motion",
+    "category": "Abstract",
+    "alt": "A flowing composition of vivid acrylic colors",
+    "src": "/artworks/colours-in-motion.webp",
+    "width": 1678,
+    "height": 2350,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Acrylic paints applied in a flowing style.",
+    "inspiration": "Colours unfold in a vibrant explosion.",
+    "credit": ""
+  },
+  {
+    "slug": "textured-blossoms",
+    "title": "Textured Blossoms",
+    "category": "Florals",
+    "alt": "Raised blossoms painted in acrylic",
+    "src": "/artworks/textured-blossoms.webp",
+    "width": 1538,
+    "height": 2154,
+    "size": [
+      70,
+      100
+    ],
+    "technique": "Blossoms shaped with modelling paste and painted with acrylic paint.",
+    "inspiration": "Blossoms to discover with your hands – a painting to explore through touch.",
+    "credit": ""
+  },
+  {
+    "slug": "dance-among-the-stars",
+    "title": "Dance Among the Stars",
+    "category": "Figures",
+    "alt": "A dancer in a starry composition",
+    "src": "/artworks/dance-among-the-stars.webp",
+    "width": 1678,
+    "height": 2350,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Tissue paper, acrylic paint and pearlescent paint.",
+    "inspiration": "A dance among the stars, captured in imagination.",
+    "credit": ""
+  },
+  {
+    "slug": "bavarian-stag",
+    "title": "Bavarian Stag",
+    "category": "Wildlife",
+    "alt": "A stag in a textured landscape",
+    "src": "/artworks/bavarian-stag.webp",
+    "width": 1746,
+    "height": 2095,
+    "size": [
+      50,
+      60
+    ],
+    "technique": "Background landscape sculpted with coarse texture paste and finished with acrylic paint.",
+    "inspiration": "An emblematic animal brings the spirit of Bavarian culture into the painting.",
+    "credit": ""
+  },
+  {
+    "slug": "spring-in-the-alps",
+    "title": "Spring in the Alps",
+    "category": "Landscapes",
+    "alt": "An Alpine landscape in spring",
+    "src": "/artworks/spring-in-the-alps.webp",
+    "width": 2145,
+    "height": 1501,
+    "size": [
+      70,
+      100
+    ],
+    "technique": "Alpine landscape painted with a palette knife.",
+    "inspiration": "Spring in the Alps – a landscape imbued with new beginnings.",
+    "credit": ""
+  },
+  {
+    "slug": "the-modern-woman",
+    "title": "The Modern Woman",
+    "category": "Figures",
+    "alt": "A composition with gold acrylic accents",
+    "src": "/artworks/the-modern-woman.webp",
+    "width": 1377,
+    "height": 1835,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Acrylic paint with gold accents.",
+    "inspiration": "The modern woman – a portrait of her time.",
+    "credit": ""
+  },
+  {
+    "slug": "living-tradition",
+    "title": "Living Tradition",
+    "category": "Figures",
+    "alt": "A composition with sculpted acrylic flowers",
+    "src": "/artworks/living-tradition.webp",
+    "width": 1397,
+    "height": 1863,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Flowers sculpted with texture paste and finished with acrylic paint.",
+    "inspiration": "The traditional woman – an image of living tradition.",
+    "credit": ""
+  },
+  {
+    "slug": "bavarian-deer",
+    "title": "Bavarian Deer",
+    "category": "Wildlife",
+    "alt": "A modern interpretation of a deer",
+    "src": "/artworks/bavarian-deer.webp",
+    "width": 1374,
+    "height": 1924,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "Acrylic paint applied with a palette knife.",
+    "inspiration": "An emblematic animal of Bavarian culture, reimagined in a modern visual language.",
+    "credit": "Drawing by Helena"
+  },
+  {
+    "slug": "elegance",
+    "title": "Elegance",
+    "category": "Abstract",
+    "alt": "A monochrome composition with gold acrylic",
+    "src": "/artworks/elegance.webp",
+    "width": 1578,
+    "height": 1972,
+    "size": [
+      40,
+      50
+    ],
+    "technique": "Modelling paste and gold acrylic paint.",
+    "inspiration": "Elegance finds its expression in the painting.",
+    "credit": ""
+  },
+  {
+    "slug": "sunset-by-the-sea",
+    "title": "Sunset by the Sea",
+    "category": "Landscapes",
+    "alt": "A textured seascape at sunset",
+    "src": "/artworks/sunset-by-the-sea.webp",
+    "width": 1831,
+    "height": 1307,
+    "size": [
+      50,
+      70
+    ],
+    "technique": "A composition of various texture pastes with coffee grounds, plaster and marble powder; acrylic paint.",
+    "inspiration": "A sunset by the sea – the farewell of the day, preserved in the painting.",
+    "credit": ""
+  },
+  {
+    "slug": "old-city-modern-view",
+    "title": "Old City, Modern View",
+    "category": "Cityscapes",
+    "alt": "Historic buildings painted in a modern style",
+    "src": "/artworks/old-city-modern-view.webp",
+    "width": 2095,
+    "height": 1572,
+    "size": [
+      70,
+      100
+    ],
+    "technique": "Acrylic paint.",
+    "inspiration": "Historic buildings in a modern painting style – the past seen through the eyes of the present.",
+    "credit": ""
+  },
+  {
+    "slug": "summer-by-the-sea",
+    "title": "Summer by the Sea",
+    "category": "Landscapes",
+    "alt": "An acrylic painting of the sea in summer",
+    "src": "/artworks/summer-by-the-sea.webp",
+    "width": 1525,
+    "height": 1525,
+    "size": [
+      70,
+      70
+    ],
+    "technique": "Acrylic paint.",
+    "inspiration": "Summer by the sea – a moment of the season, captured in the painting.",
+    "credit": ""
+  },
+  {
+    "slug": "pond-flowers",
+    "title": "Pond Flowers",
+    "category": "Florals",
+    "alt": "Pond flowers painted in acrylic",
+    "src": "/artworks/pond-flowers.webp",
+    "width": 1524,
+    "height": 1143,
+    "size": [
+      60,
+      80
+    ],
+    "technique": "Acrylic paint.",
+    "inspiration": "Pond flowers unfold their own poetry.",
+    "credit": ""
+  },
+  {
+    "slug": "a-bath-in-gold",
+    "title": "A Bath in Gold",
+    "category": "Abstract",
+    "alt": "A gold acrylic composition on a dark ground",
+    "src": "/artworks/a-bath-in-gold.webp",
+    "width": 1529,
+    "height": 1274,
+    "size": [
+      50,
+      60
+    ],
+    "technique": "Gold acrylic paint.",
+    "inspiration": "A bath in gold, captured in paint.",
+    "credit": ""
+  },
+  {
+    "slug": "abstract-blossom",
+    "title": "Abstract Blossom",
+    "category": "Florals",
+    "alt": "An abstract blossom with raised gold lines",
+    "src": "/artworks/abstract-blossom.webp",
+    "width": 1903,
+    "height": 1903,
+    "size": [
+      70,
+      70
+    ],
+    "technique": "Hot-glue technique and acrylic paint; glue lines painted gold.",
+    "inspiration": "A blossom, translated into the language of abstraction.",
+    "credit": ""
+  },
+  {
+    "slug": "spring-meadow",
+    "title": "Spring Meadow",
+    "category": "Florals",
+    "alt": "A spring meadow in acrylic",
+    "src": "/artworks/spring-meadow.webp",
+    "width": 1679,
+    "height": 1680,
+    "size": [
+      70,
+      70
+    ],
+    "technique": "Acrylic paint applied with a brush.",
+    "inspiration": "A spring meadow brings childhood memories into bloom.",
+    "credit": ""
+  },
+  {
+    "slug": "winter-lake",
+    "title": "Winter Lake",
+    "category": "Landscapes",
+    "alt": "A winter lake landscape",
+    "src": "/artworks/winter-lake.webp",
+    "width": 1194,
+    "height": 1493,
+    "size": [
+      40,
+      50
+    ],
+    "technique": "",
+    "inspiration": "",
+    "credit": ""
+  }
+]
