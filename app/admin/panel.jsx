@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import ArtworkImage from '../artwork-image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 
@@ -59,7 +60,7 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
     <form className="admin-edit-grid" method="post" onSubmit={submit}>
       <div>
         <div className="admin-image-preview">
-          {filePreview || art ? <img src={filePreview || art.src + '?size=thumb'} alt={art?.alt || 'Selected artwork'} /> : <p>Upload a photo to preview it here.</p>}
+          {filePreview || art ? <ArtworkImage src={filePreview || art.src + '?size=thumb'} alt={art?.alt || 'Selected artwork'} width={filePreview ? undefined : art?.width} height={filePreview ? undefined : art?.height} /> : <p>Upload a photo to preview it here.</p>}
         </div>
         <label>{art ? 'Replace image' : 'Artwork image'}<input name="image" type="file" accept="image/jpeg,image/png,image/webp" required={!art}
           onChange={(event) => setFilePreview(event.target.files?.[0] ? URL.createObjectURL(event.target.files[0]) : '')} /></label>
@@ -107,7 +108,7 @@ function OrderList({ items, onMove, onEdit, onRemove, disabled = false }) {
         setDragged('');
       }}>
       <span className="admin-handle" aria-hidden="true">⠿</span>
-      <img src={art.src + '?size=thumb'} alt="" loading="lazy" />
+      <ArtworkImage src={art.src + '?size=thumb'} alt="" width={art.width} height={art.height} loading="lazy" />
       <div className="admin-item-title"><strong>{art.title}</strong><small>{art.category} · {art.status}</small></div>
       <div className="admin-row admin-item-actions">
         <button type="button" className="admin-control" aria-label={'Move ' + art.title + ' up'} disabled={disabled || index === 0} onClick={() => onMove(art.slug, index - 1)}>↑</button>
@@ -209,7 +210,7 @@ export function Admin({ initial, categories }) {
         setHero(selected);
         setFeatured((current) => current.filter((slug) => slug !== (selected || state.artworks.find((art) => art.status === 'published')?.slug)));
       }}><option value="">First published artwork</option>{published.map((art) => <option key={art.slug} value={art.slug}>{art.title}</option>)}</select></label>
-      {opening && <div className="admin-image-preview admin-hero-preview"><img src={bySlug.get(opening).src + '?size=thumb'} alt={bySlug.get(opening).alt} /></div>}
+      {opening && <div className="admin-image-preview admin-hero-preview"><ArtworkImage src={bySlug.get(opening).src + '?size=thumb'} alt={bySlug.get(opening).alt} width={bySlug.get(opening).width} height={bySlug.get(opening).height} /></div>}
       <h3>Featured works</h3>
       <div className="admin-row">
         <select aria-label="Choose an artwork to feature" value={choices.some((art) => art.slug === candidate) ? candidate : ''} onChange={(event) => setCandidate(event.target.value)}>

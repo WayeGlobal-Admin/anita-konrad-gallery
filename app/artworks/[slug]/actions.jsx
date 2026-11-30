@@ -1,5 +1,6 @@
 'use client';
 import { useRef, useState } from 'react';
+import ArtworkImage from '../../artwork-image';
 
 export function Zoom({ art, children }) {
   const dialog = useRef(null);
@@ -8,11 +9,11 @@ export function Zoom({ art, children }) {
     <button className="zoom-trigger" type="button" aria-label={'Enlarge ' + art.title} onClick={() => {
       setOpened(true);
       dialog.current.showModal();
-    }}>{children}<span>Enlarge ↗</span></button>
+    }}>{children}<span className="zoom-label">Enlarge ↗</span></button>
     <dialog className="zoom" ref={dialog} aria-label={art.title}>
       <form method="dialog"><span>{art.title}</span><button autoFocus>Close ×</button></form>
       {opened && <a href={art.src} target="_blank" rel="noreferrer" aria-label="Open full-resolution image">
-        <img src={art.src} alt={art.alt} width={art.width} height={art.height} />
+        <ArtworkImage src={art.src} alt={art.alt} width={art.width} height={art.height} />
       </a>}
     </dialog>
   </figure>;

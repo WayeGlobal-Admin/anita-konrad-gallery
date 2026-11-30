@@ -1,9 +1,9 @@
-import Image from 'next/image';
+import ArtworkImage from './artwork-image';
 import Link from 'next/link';
 import { artworkPath, size } from '../lib/site';
 
 export function Painting({ art, sizes, preload = false }) {
-  return <Image src={preload ? art.src : art.src + '?size=thumb'} alt={art.alt} width={art.width} height={art.height} sizes={sizes} preload={preload} unoptimized />;
+  return <ArtworkImage src={preload ? art.src : art.src + '?size=thumb'} alt={art.alt} width={art.width} height={art.height} sizes={sizes} preload={preload} />;
 }
 
 export function Card({ art }) {
