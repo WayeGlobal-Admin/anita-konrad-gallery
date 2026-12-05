@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { germanFields } from '../../lib/artwork-german';
 import ArtworkImage from '../artwork-image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -42,6 +43,7 @@ export function Login() {
 }
 
 function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
+  const german = art ? germanFields(art) : {};
   const [filePreview, setFilePreview] = useState('');
   useEffect(() => () => { if (filePreview) URL.revokeObjectURL(filePreview); }, [filePreview]);
 
@@ -51,6 +53,7 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
     const fields = Object.fromEntries(
       ['title', 'category', 'status', 'alt', 'technique', 'inspiration', 'credit'].map((name) => [name, form.get(name)])
     );
+    fields.german = Object.fromEntries(['title', 'alt', 'technique', 'inspiration', 'credit'].map((key) => [key, form.get('de-' + key)]));
     fields.size = ['dimension1', 'dimension2'].map((name) => Number(form.get(name)));
     onSave({ action: 'save', slug: art?.slug, fields }, form.get('image'));
   }
@@ -84,6 +87,13 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
         <label>Technique<textarea name="technique" defaultValue={art?.technique} maxLength={1500} rows={2} /></label>
         <label>Inspiration<textarea name="inspiration" defaultValue={art?.inspiration} maxLength={2500} rows={3} /></label>
         <label>Credit<input name="credit" defaultValue={art?.credit} maxLength={150} /></label>
+        <fieldset className="artwork-translations"><legend>German catalog copy</legend>
+          <label>German title<input name="de-title" defaultValue={german.title} maxLength={120} /></label>
+          <label>German image description<input name="de-alt" defaultValue={german.alt} maxLength={250} /></label>
+          <label>German technique<textarea name="de-technique" defaultValue={german.technique} maxLength={1500} rows={2} /></label>
+          <label>German inspiration<textarea name="de-inspiration" defaultValue={german.inspiration} maxLength={2500} rows={3} /></label>
+          <label>German credit<input name="de-credit" defaultValue={german.credit} maxLength={150} /></label>
+        </fieldset>
         <div className="admin-row"><button className="button" disabled={busy}>{busy ? 'Saving…' : 'Save artwork'}</button>{art && <Link className="text-link" href={'/admin/preview/' + art.slug} target="_blank" prefetch={false}>Preview saved artwork ↗</Link>}</div>
       </div>
     </form>
@@ -184,7 +194,7 @@ export function Admin({ initial, categories }) {
 
   return <section className="shell section admin">
     <div className="admin-row admin-heading"><div><p className="eyebrow">PRIVATE WORKSPACE</p><h1>Gallery admin</h1></div>
-      <div className="admin-row"><Link className="text-link" href="/" prefetch={false}>View gallery ↗</Link><button type="button" className="admin-control" disabled={busy} onClick={logout}>Sign out</button></div>
+      <div className="admin-row"><Link className="text-link" href="/admin/enquiries">Enquiry inbox</Link><Link className="text-link" href="/" prefetch={false}>View gallery ↗</Link><button type="button" className="admin-control" disabled={busy} onClick={logout}>Sign out</button></div>
     </div>
     <div className="filters" role="group" aria-label="Administration section">
       <button type="button" aria-pressed={view === 'artworks'} disabled={busy} onClick={() => setView('artworks')}>Artworks</button>

@@ -2,7 +2,9 @@
 
 Run npm ci and npm run dev. Open /admin to manage the collection and homepage. Copy .env.example to .env.local and set GALLERY_ADMIN_PASSWORD to a strong password of at least 20 characters. Restart the server after configuration. A restart will also sign out current admin sessions.
 
-Set SITE_URL to the final public HTTPS origin for production, and GALLERY_INQUIRY_EMAIL to the receiving address. Run npm run build and npm start. Without SITE_URL, public indexing is disabled and admin login is available at loopback addresses only. The inquiry form opens a prefilled draft in the visitor's email app.
+Set SITE_URL to the final public HTTPS origin for production, and GALLERY_INQUIRY_EMAIL to the receiving address. Run npm run build and npm start. Without SITE_URL, public indexing is disabled and admin login is available at loopback addresses only. Visitors submit enquiries directly on the site. Set RESEND_API_KEY, GALLERY_ENQUIRY_FROM (a sender at a verified Resend domain), and GALLERY_INQUIRY_EMAIL (the inbox that receives enquiries). Send a test through the deployed site and check the destination mailbox and spam folder before announcing it. The enquiry popup displays the supplied English notice from lib/artwork-notice.json on both storefronts. Each form submission records the accepted version of the notice.
+
+Every accepted submission is stored under GALLERY_DATA_DIR/enquiries and visible only in Gallery Admin → Enquiry inbox, including when email is unavailable. Keep the data folder private and back it up.
 
 ## Artwork storage
 

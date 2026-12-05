@@ -1,7 +1,7 @@
-import { adminConfigured, signedIn } from '../../lib/gallery-auth';
-import { categories, readGallery } from '../../lib/gallery-store';
-import { Admin, Login } from './panel';
-import './admin.css';
+import { adminConfigured, signedIn } from '../../../lib/gallery-auth';
+import { categories, readGallery } from '../../../lib/gallery-store';
+import { Admin, Login } from '../../admin/panel';
+import '../../admin/admin.css';
 
 export const dynamic = 'force-dynamic';
 

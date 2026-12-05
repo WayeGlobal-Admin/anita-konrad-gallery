@@ -20,16 +20,17 @@
 .admin-item-actions button { padding-inline: 8px; }
 .admin-editor { border: 1px solid var(--line); background: #f3eee6; padding: clamp(12px, 3vw, 28px); margin-bottom: 23px; }
 .admin-editor > .admin-row { justify-content: space-between; margin-bottom: 18px; }
-.admin-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.admin-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.admin-edit-grid :is(input, select, textarea) { width: 100%; min-width: 0; }
 .admin-image-preview { min-height: 140px; background: var(--wall); display: grid; place-items: center; padding: 12px; margin-bottom: 12px; }
 .admin-image-preview .artwork-image { min-width: min(240px, 100%); min-height: 110px; }
 .admin-image-preview img { height: auto; width: auto; max-height: 420px; object-fit: contain; }
 .admin-hero-preview { max-width: 480px; margin-block: 12px 24px; }
 .admin-exhibition > label { max-width: 480px; }
 .admin-exhibition h3 { margin-block: 18px 10px; }
-.admin-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 @media (max-width: 650px) {
-  .admin-edit-grid { grid-template-columns: 1fr; }
+  .admin-edit-grid { grid-template-columns: minmax(0, 1fr); }
   .admin-order li { gap: 6px; }
   .admin-order .artwork-image { width: 44px; height: 42px; }
   .admin-handle { display: none; }

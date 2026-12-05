@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
-import { signedIn } from '../../../../lib/gallery-auth';
-import { readGallery } from '../../../../lib/gallery-store';
-import ArtworkDetail from '../../../artworks/[slug]/detail';
+import { signedIn } from '../../../../../lib/gallery-auth';
+import { readGallery } from '../../../../../lib/gallery-store';
+import ArtworkDetail from '../../../../artworks/[slug]/detail';
 
 export const metadata = { title: 'Private artwork preview', robots: { index: false, follow: false } };
 

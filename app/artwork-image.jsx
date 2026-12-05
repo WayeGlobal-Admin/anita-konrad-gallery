@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useState } from 'react';
 
-function ImageWithPlaceholder({ src, alt, width, height, sizes, preload, loading }) {
+function ImageWithPlaceholder({ src, alt, width, height, sizes, preload, loading, lang }) {
   const [status, setStatus] = useState('loading');
   const observeImage = useCallback((image) => {
     if (image?.complete && image.currentSrc) setStatus(image.naturalWidth ? 'ready' : 'error');
@@ -24,7 +24,7 @@ function ImageWithPlaceholder({ src, alt, width, height, sizes, preload, loading
       )}
       {status === 'loading' && <span className="artwork-skeleton" aria-hidden="true" />}
       {status === 'error' && <span className="artwork-image-error" role={alt ? 'status' : undefined} aria-hidden={alt ? undefined : true}>
-        {alt ? 'Image unavailable' : '—'}
+        {alt ? lang === 'de' ? 'Bild nicht verfügbar' : 'Image unavailable' : '—'}
       </span>}
     </span>
   );
