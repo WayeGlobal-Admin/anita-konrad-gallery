@@ -47,20 +47,20 @@ export default function Artist(props, lang = 'en') {
   return <div className="shell section artist-page">
     <header className="story-header"><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1></header>
     <div className="artist-layout">
+      <section className="artist-profile" aria-labelledby="artist-profile">
+        <header className="artist-profile-heading">
+          <p className="eyebrow">{t.label}</p><h2 id="artist-profile">Anita Konrad</h2>
+          <Image className="artist-portrait" src={portrait} alt={lang === 'de' ? 'Porträt von Anita Konrad' : 'Portrait of Anita Konrad'}
+            sizes="(max-width: 600px) 220px, (max-width: 959px) 300px, 340px" placeholder="blur" />
+        </header>
+        <div className="artist-biography">{t.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+      </section>
       <section className="artist-letter" aria-labelledby="artist-note">
         <h2 id="artist-note" className="eyebrow">{t.noteTitle}</h2>
         <blockquote>
           {t.note.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <footer><cite>Anita Konrad</cite></footer>
         </blockquote>
-      </section>
-      <section className="artist-profile" aria-labelledby="artist-profile">
-        <header className="artist-profile-heading">
-          <p className="eyebrow">{t.label}</p><h2 id="artist-profile">Anita Konrad</h2>
-          <Image className="artist-portrait" src={portrait} alt={lang === 'de' ? 'Porträt von Anita Konrad' : 'Portrait of Anita Konrad'}
-            sizes="(max-width: 375px) calc(100vw - 36px), (max-width: 959px) 300px, 340px" placeholder="blur" />
-        </header>
-        <div>{t.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
       </section>
     </div>
   </div>;
