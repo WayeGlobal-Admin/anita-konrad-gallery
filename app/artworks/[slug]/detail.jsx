@@ -1,11 +1,13 @@
 import { categoryName, localPath } from '../../../lib/language';
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import { artworkPath, inches, origin, size } from '../../../lib/site';
 import { Card, Painting } from '../../gallery';
 import { Zoom } from './actions';
 
-export default function ArtworkDetail({ art, related = [], description, lang = 'en', preview = false }) {
+export default async function ArtworkDetail({ art, related = [], description, lang = 'en', preview = false }) {
   const de = lang === 'de';
+  const nonce = (await headers()).get('x-gallery-nonce') || undefined;
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'VisualArtwork',
@@ -17,7 +19,7 @@ export default function ArtworkDetail({ art, related = [], description, lang = '
     ...(art.technique ? { artMedium: art.technique } : {}),
   };
   return <div className="shell section artwork">
-    {!preview && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />}
+    {!preview && <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replaceAll('<', '\\u003c') }} />}
     <nav className="breadcrumb" aria-label={de ? 'Brotkrumennavigation' : 'Breadcrumb'}>
       {preview ? <Link href="/admin">← Gallery admin</Link> : <Link href={localPath('/artworks', lang)}>← {de ? 'Alle Werke' : 'All works'}</Link>}
       <span>{preview ? 'Private preview' : categoryName(art.category, lang)}</span>

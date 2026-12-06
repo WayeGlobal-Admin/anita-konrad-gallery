@@ -1,7 +1,9 @@
-import { adminConfigured, requestOrigin, signIn, signedIn, signOut } from '../../../lib/gallery-auth';
+import { adminConfigured, signIn, signedIn, signOut } from '../../../lib/gallery-auth';
+import { requestOrigin } from '../../../lib/gallery-security';
 import { GalleryError, updateGallery } from '../../../lib/gallery-store';
 
 const maxBody = 16 * 1024 * 1024;
+let writesInFlight = 0;
 const json = (data, status = 200) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 
 async function formData(request, limit) {
@@ -47,18 +49,31 @@ export async function POST(request) {
       await signOut();
       return json({ ok: true });
     }
-    const data = await formData(request, maxBody);
-    let change;
+    if (action !== null) return json({ error: 'Unknown administration action.' }, 400);
+    if (writesInFlight >= 2) return json({ error: 'Another upload is in progress. Try again shortly.' }, 429);
+    writesInFlight++;
     try {
-      change = JSON.parse(data.get('change'));
-    } catch {
-      return json({ error: 'The gallery change could not be read.' }, 400);
+      return await saveChanges(request);
+    } finally {
+      writesInFlight--;
     }
-    if (!change || typeof change !== 'object') return json({ error: 'The gallery change is missing.' }, 400);
-    return json(await updateGallery(change, data.get('image')));
   } catch (error) {
     if (error instanceof GalleryError) return json({ error: error.message }, error.status);
     console.error('Gallery write failed', error.code || error.name);
     return json({ error: 'The gallery could not be saved. Check persistent storage and try again.' }, 500);
   }
+}
+
+async function saveChanges(request) {
+  const data = await formData(request, maxBody);
+  let change;
+  try {
+    change = JSON.parse(data.get('change'));
+  } catch {
+    return json({ error: 'The gallery change could not be read.' }, 400);
+  }
+  if (!change || typeof change !== 'object' || Array.isArray(change)) return json({ error: 'The gallery change is missing.' }, 400);
+  const images = data.getAll('image');
+  if (images.length > 1 || images.some((image) => !(image instanceof File))) return json({ error: 'Upload one image file at a time.' }, 400);
+  return json(await updateGallery(change, images[0]));
 }

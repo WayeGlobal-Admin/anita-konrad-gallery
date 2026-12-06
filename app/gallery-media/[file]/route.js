@@ -1,3 +1,4 @@
+import { isGalleryImageName } from '../../../lib/gallery-security';
 import { signedIn } from '../../../lib/gallery-auth';
 import { readGallery, readImage } from '../../../lib/gallery-store';
 
@@ -5,6 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request, { params }) {
   const { file } = await params;
+  if (!isGalleryImageName(file)) return new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
   const gallery = await readGallery();
   const art = gallery.artworks.find((item) => item.image === file);
   if (!art || (art.status !== 'published' && !(await signedIn()))) {

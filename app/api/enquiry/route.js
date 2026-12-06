@@ -1,3 +1,4 @@
+import { requestOrigin } from '../../../lib/gallery-security';
 import { readPublished } from '../../../lib/gallery-store';
 import { emailEnquiry, saveEnquiry, validateEnquiry } from '../../../lib/enquiries';
 
@@ -5,15 +6,18 @@ const attempts = new Map();
 const reply = (status, data = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
 const limit = 24 * 1024;
 
-function sameOrigin(request) {
-  const origin = request.headers.get('origin');
-  if (!origin) return false;
-  if (process.env.SITE_URL && origin === new URL(process.env.SITE_URL).origin) return true;
-  return /^http:\/\/(?:localhost|127\.0\.0\.1|\[::1\])(?::\d+)?$/.test(origin) && new URL(origin).host === request.headers.get('host');
+let traffic = { until: 0, count: 0 };
+function reserveEnquiryRequest() {
+  const now = Date.now();
+  if (traffic.until <= now) traffic = { until: now + 60_000, count: 0 };
+  if (traffic.count >= 100) return false;
+  traffic.count++;
+  return true;
 }
 
 export async function POST(request) {
-  if (!sameOrigin(request)) return reply(403);
+  if (!requestOrigin(request)) return reply(403);
+  if (!reserveEnquiryRequest()) return reply(429);
   if (!request.headers.get('content-type')?.startsWith('application/json') || !request.body) return reply(400);
   if (Number(request.headers.get('content-length')) > limit) return reply(413);
   const reader = request.body.getReader();

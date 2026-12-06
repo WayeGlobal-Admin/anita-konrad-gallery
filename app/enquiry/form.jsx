@@ -1,11 +1,12 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import PaintingPicker, { PaintingLink, PaintingThumbnail } from './painting-picker';
 
 const emailAddress = 'info@wayeglobal.com';
 const copy = {
   en: {
-    name: 'Name', email: 'Email', painting: 'Painting', several: 'Several paintings', general: 'General enquiry', choose: 'Choose the paintings',
+    name: 'Name', email: 'Email', painting: 'Painting', several: 'Several paintings', general: 'General enquiry', choose: 'Choose the paintings', viewArtwork: 'Open artwork in a new tab:' ,
     country: 'Delivery country', message: 'Message', placeholder: 'How much will you pay for this painting?', accept: 'I have read and accept the', terms: 'Artwork Notice and Terms of Enquiry',
     prepare: 'Prepare enquiry', privacy: 'Your details are used only to reply to you.', ready: 'Your enquiry is ready', copy: 'Copy enquiry',
     copied: 'Enquiry copied.', copyError: 'Select and copy the text in the box below.', to: 'Send it to', close: 'Close',
@@ -15,7 +16,7 @@ const copy = {
     saved: 'Your enquiry is saved in the gallery inbox.', failed: 'The form could not send your enquiry. You can retry or email the prepared text.',
   },
   de: {
-    name: 'Name', email: 'E-Mail', painting: 'Gemälde', several: 'Mehrere Gemälde', general: 'Allgemeine Anfrage', choose: 'Gemälde auswählen',
+    name: 'Name', email: 'E-Mail', painting: 'Gemälde', several: 'Mehrere Gemälde', general: 'Allgemeine Anfrage', choose: 'Gemälde auswählen', viewArtwork: 'Gemälde in einem neuen Tab öffnen:',
     country: 'Lieferland', message: 'Nachricht', placeholder: 'Wie viel möchten Sie für dieses Gemälde bezahlen?', accept: 'Ich habe den folgenden Hinweis gelesen und akzeptiere die Bedingungen:',
     terms: 'Hinweise zu den Kunstwerken und Anfragebedingungen',
     prepare: 'Anfrage vorbereiten', privacy: 'Wir verwenden Ihre Angaben ausschließlich, um Ihnen zu antworten.',
@@ -38,6 +39,10 @@ export default function EnquiryForm({ lang, works, selected, termsVersion, child
   const [feedback, setFeedback] = useState('');
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
+
+  function clearDraft() {
+    if (draft) { setDraft(null); setFeedback(''); setSent(false); }
+  }
 
   function prepare(event) {
     event.preventDefault();
@@ -81,21 +86,22 @@ export default function EnquiryForm({ lang, works, selected, termsVersion, child
   }
 
   return <>
-    <form className="enquiry-form" method="post" action="/api/enquiry" onSubmit={prepare} noValidate onChange={() => {
-      if (draft) { setDraft(null); setFeedback(''); setSent(false); }
-    }}>
+    <form className="enquiry-form" method="post" action="/api/enquiry" onSubmit={prepare} noValidate onChange={clearDraft}>
       <fieldset disabled={busy}>
         <div className="enquiry-contact">
           <label>{t.name}<input name="name" autoComplete="name" maxLength={120} required /></label>
           <label>{t.email}<input name="email" type="email" autoComplete="email" maxLength={254} required /></label>
         </div>
-        <label>{t.painting}<select value={painting} onChange={(event) => setPainting(event.target.value)}>
-          <option value="general">{t.general}</option><option value="several">{t.several}</option>
-          {works.map(({ slug, title }) => <option key={slug} value={slug}>{title}</option>)}
-        </select></label>
+        <PaintingPicker works={works} value={painting} labels={t} onChange={(value) => {
+          setPainting(value);
+          clearDraft();
+        }} />
         {painting === 'several' && works.length > 0 && <fieldset className="enquiry-works">
           <legend>{t.choose}</legend>
-          <div className="enquiry-options">{works.map(({ slug, title }) => <label key={slug}><input type="checkbox" name="artworks" value={slug} />{title}</label>)}</div>
+          <div className="enquiry-options">{works.map((work) => <div className="enquiry-work" key={work.slug}>
+            <label><input type="checkbox" name="artworks" value={work.slug} /><PaintingThumbnail work={work} /><span>{work.title}</span></label>
+            <PaintingLink work={work} label={t.viewArtwork} />
+          </div>)}</div>
         </fieldset>}
         <label>{t.country}<input name="country" autoComplete="country-name" maxLength={100} /></label>
         <label>{t.message}<textarea name="message" placeholder={t.placeholder} rows={5} maxLength={4000} required /></label>
