@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { headers } from 'next/headers';
 import { artworkPath, inches, origin, size } from '../../../lib/site';
 import { Card, Painting } from '../../gallery';
-import { Zoom } from './actions';
+import ArtworkZoom from '../../artwork-zoom';
 
 export default async function ArtworkDetail({ art, related = [], description, lang = 'en', preview = false }) {
   const de = lang === 'de';
@@ -25,7 +25,9 @@ export default async function ArtworkDetail({ art, related = [], description, la
       <span>{preview ? 'Private preview' : categoryName(art.category, lang)}</span>
     </nav>
     <div className="detail">
-      <Zoom art={art} lang={lang}><Painting art={art} lang={lang} sizes="(max-width: 760px) 88vw, 50vw" preload /></Zoom>
+      <figure><ArtworkZoom art={art} lang={lang} openOnImage>
+        <Painting art={art} lang={lang} sizes="(max-width: 760px) 88vw, 50vw" preload />
+      </ArtworkZoom></figure>
       <div className="detail-copy">
         <p className="eyebrow">{categoryName(art.category, lang)}</p><h1>{art.title}</h1><p className="muted">{art.credit || 'Anita Konrad'}</p>
         <dl>

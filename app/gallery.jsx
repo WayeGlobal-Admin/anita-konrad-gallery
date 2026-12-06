@@ -1,6 +1,7 @@
 import { categoryName, localPath } from '../lib/language';
 import { localizeArtwork } from '../lib/artwork-german';
 import ArtworkImage from './artwork-image';
+import ArtworkZoom from './artwork-zoom';
 import Link from 'next/link';
 import { artworkPath, size } from '../lib/site';
 
@@ -11,9 +12,11 @@ export function Painting({ art, sizes, preload = false, lang = 'en' }) {
 export function Card({ art, lang = 'en' }) {
   const display = localizeArtwork(art, lang);
   return <article>
-    <Link className="card" href={localPath(artworkPath(art), lang)}>
-      <div className="mount"><Painting art={display} lang={lang} sizes="(max-width: 560px) 86vw, (max-width: 900px) 42vw, 28vw" /></div>
-      <div className="caption"><div><h3>{display.title}</h3><p>{categoryName(art.category, lang)} · {size(art, lang)}</p></div><span aria-hidden="true">↗</span></div>
-    </Link>
+    <ArtworkZoom art={display} lang={lang}>
+      <Link className="card" href={localPath(artworkPath(art), lang)}>
+        <div className="mount"><Painting art={display} lang={lang} sizes="(max-width: 560px) 86vw, (max-width: 900px) 42vw, 28vw" /></div>
+        <div className="caption"><div><h3>{display.title}</h3><p>{categoryName(art.category, lang)} · {size(art, lang)}</p></div><span aria-hidden="true">↗</span></div>
+      </Link>
+    </ArtworkZoom>
   </article>;
 }

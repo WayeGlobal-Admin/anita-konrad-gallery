@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { artworkPath, description, name, size } from '../lib/site';
 import { readPublished } from '../lib/gallery-store';
 import { Card, Painting } from './gallery';
+import ArtworkZoom from './artwork-zoom';
 
 
 export async function pageMetadata(props, lang = 'en') {
@@ -29,7 +30,9 @@ export default async function Home(props, lang = 'en') {
           <Link className="button" href={localPath('/artworks', lang)}>{de ? 'Sammlung entdecken' : 'Explore the collection'} <span aria-hidden="true">↗</span></Link>
         </div>
         {hero && <figure className="hero-art">
-          <Link className="framed" href={localPath(artworkPath(hero), lang)}><Painting art={display} lang={lang} preload sizes="(max-width: 700px) 90vw, 55vw" /></Link>
+          <ArtworkZoom art={display} lang={lang}>
+            <Link className="framed" href={localPath(artworkPath(hero), lang)}><Painting art={display} lang={lang} preload sizes="(max-width: 700px) 90vw, 55vw" /></Link>
+          </ArtworkZoom>
           <figcaption><Link href={localPath(artworkPath(hero), lang)}>{display.title}</Link><span>{size(hero, lang)}</span></figcaption>
         </figure>}
       </div>

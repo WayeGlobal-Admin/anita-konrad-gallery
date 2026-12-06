@@ -51,10 +51,9 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.035em; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px 20px; margin-bottom: 28px; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
 .mount { aspect-ratio: 1.18; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; background: var(--wall); padding: 8%; }
-.mount img { width: auto; height: auto; max-height: 100%; object-fit: contain; box-shadow: 4px 7px 12px #30241c53; transition: transform .2s ease; }
+.mount img { width: auto; height: auto; max-height: 100%; object-fit: contain; box-shadow: 4px 7px 12px #30241c53; }
 .mount .artwork-image { width: 100%; height: 100%; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .card { display: block; }
-@media (hover: hover) { .card:hover .mount img { transform: scale(1.035); } }
 .caption { padding: 14px 0 10px; border-bottom: 1px solid var(--line); flex-wrap: nowrap; }
 .caption > div { min-width: 0; }
 .caption h3 { overflow-wrap: anywhere; }
@@ -90,14 +89,6 @@ dl { margin-block: 25px; }
 dl div { border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(75px, 23%) 1fr; gap: 10px; padding-block: 10px; }
 dt { font-weight: 600; }
 dd { margin: 0; }
-.zoom-trigger { display: grid; place-items: center; position: relative; width: 100%; padding: clamp(22px, 4vw, 52px); border: 0; background: var(--wall); }
-.zoom-trigger img { width: auto; height: auto; max-height: 68vh; box-shadow: 6px 10px 20px #30241c48; }
-.zoom-trigger > .zoom-label { z-index: 2; position: absolute; bottom: 8px; right: 8px; padding: 5px 8px; background: var(--paper); border: 1px solid var(--line); color: var(--ink); font-size: .73rem; font-weight: 700; }
-.zoom { background: var(--paper); color: var(--ink); width: min(970px, 94vw); max-height: 94vh; border: 0; padding: 12px 18px 18px; }
-.zoom::backdrop { background: #171410e5; }
-.zoom form { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-bottom: 12px; }
-.zoom button { border: 1px solid var(--line); background: transparent; padding: 4px 10px; }
-.zoom img { width: auto; height: auto; max-height: 78vh; object-fit: contain; margin: auto; }
 .inquiry summary { list-style: none; }
 .inquiry summary::-webkit-details-marker { display: none; }
 .inquiry form, .inquiry > p { padding: 14px; margin-top: 10px; border: 1px solid var(--line); }
@@ -126,7 +117,6 @@ dd { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .mount img { transition: none; }
 }
 
 .artwork-image {
