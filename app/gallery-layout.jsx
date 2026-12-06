@@ -16,7 +16,12 @@ function Brand({ lang }) {
 }
 
 export default function GalleryLayout({ children, lang }) {
-  return <html lang={lang}><body>
+  return <html lang={lang}>
+    <head>
+      <link rel="describedby" href="/llms.txt" />
+      <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    </head>
+    <body>
     <a className="skip" href="#main">{lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
     <header className="bar gallery-nav">
       <Brand lang={lang} />
