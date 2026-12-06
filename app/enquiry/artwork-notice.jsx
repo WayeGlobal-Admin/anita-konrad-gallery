@@ -12,7 +12,7 @@ const sections = [
   ['Acknowledgement of terms', 1],
 ];
 
-export default function ArtworkNotice({ terms }) {
+export default function ArtworkNotice({ terms, heading: Heading = 'h3' }) {
   const lines = terms.text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
   const [operator, languageNotice, ...body] = lines;
   const details = body.slice(0, 8);
@@ -40,7 +40,7 @@ export default function ArtworkNotice({ terms }) {
         const paragraphs = body.slice(offset, offset + count);
         offset += count;
         return <section key={heading} aria-labelledby={'notice-section-' + (index + 1)}>
-          <h3 id={'notice-section-' + (index + 1)}>{index + 1}. {heading}</h3>
+          <Heading id={'notice-section-' + (index + 1)}>{index + 1}. {heading}</Heading>
           {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           {index === sections.length - 1 && <ul>{acknowledgements.map((item) => <li key={item}>{item.slice(2)}</li>)}</ul>}
         </section>;

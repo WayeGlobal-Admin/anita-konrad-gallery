@@ -27,5 +27,5 @@ export function proxy(request) {
 }
 
 export const config = {
-  matcher: ['/', '/artworks/:path*', '/artist', '/ripple-record', '/enquiry', '/de/:path*', '/admin/:path*'],
+  matcher: ['/', '/artworks/:path*', '/artist', '/ripple-record', '/enquiry', '/terms', '/de/:path*', '/admin/:path*'],
 };

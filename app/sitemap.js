@@ -18,7 +18,7 @@ function localizedEntries(path, image) {
 export default async function sitemap() {
   const { artworks } = await readPublished();
   return [
-    ...['/', '/artworks', '/artist', '/ripple-record', '/enquiry'].flatMap((path) => localizedEntries(path)),
+    ...['/', '/artworks', '/artist', '/ripple-record', '/enquiry', '/terms'].flatMap((path) => localizedEntries(path)),
     ...artworks.flatMap((art) => localizedEntries(artworkPath(art), art.src)),
   ];
 }

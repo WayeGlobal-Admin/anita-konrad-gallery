@@ -9,7 +9,7 @@
   --serif: Georgia, 'Times New Roman', serif;
   --sans: 'Segoe UI', Arial, sans-serif;
 }
-html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+html { scroll-behavior: smooth; scroll-padding-top: 100px; overscroll-behavior-y: none; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 var(--sans); }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; }
@@ -26,7 +26,7 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.035em; }
 .shell { width: min(calc(100% - 96px), 1320px); margin-inline: auto; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px max(48px, calc((100% - 1320px) / 2)); border-block-end: 1px solid var(--line); }
 .bar nav { display: flex; flex-wrap: wrap; gap: clamp(15px, 3vw, 45px); }
-.bar nav a, .header-action, .footer .text-link { font-size: .88rem; }
+.bar nav a, .header-action { font-size: .88rem; }
 .bar nav a:hover, .text-link:hover { color: var(--accent); }
 .brand { font: 1.75rem/.95 var(--serif); letter-spacing: -.06em; white-space: nowrap; justify-self: start; }
 .brand span { display: block; margin-top: 8px; font: 600 .58rem/1 var(--sans); letter-spacing: .24em; }
@@ -60,7 +60,20 @@ h3 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); letter-spacing: -.035em; }
 .caption h3 { overflow-wrap: anywhere; }
 .caption > span { flex: none; color: var(--accent); }
 .caption p, .count, .breadcrumb { color: var(--muted); font-size: .86rem; margin-top: 6px; }
-.artist, .footer { background: #eee8dd; border-block-start: 1px solid var(--line); }
+.artist { background: #eee8dd; border-block-start: 1px solid var(--line); }
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px 23px;
+  padding: clamp(23px, 4vw, 46px) 18px;
+  border-block-start: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.site-footer a { white-space: nowrap; }
 .artist-inner { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; align-items: baseline; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; border-top: 1px solid var(--line); padding-top: 20px; }
 .filters button { background: transparent; color: var(--ink); min-height: 42px; padding: 7px 13px; border: 1px solid var(--line); font-size: .88rem; }
@@ -312,31 +325,11 @@ dd { margin: 0; }
 
 .story-header h1, .enquiry-page h1 { font-size: clamp(2.75rem, 7.3vw, 7rem); overflow-wrap: anywhere; }
 .story-header { max-width: 940px; }
-.artist-layout { display: grid; grid-template-areas: "note profile"; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; gap: clamp(26px, 4vw, 64px); margin-top: clamp(24px, 5vw, 60px); }
-.artist-letter { grid-area: note; padding: clamp(22px, 4vw, 60px); border: 1px solid var(--line); background: #f2ece2; }
-.artist-letter .eyebrow, .ripple-giving .eyebrow { font: 700 .72rem/1.5 var(--sans); letter-spacing: .17em; }
-.artist-letter blockquote, .ripple-letter blockquote { margin: 0; font: clamp(1.12rem, 2.1vw, 1.5rem)/1.57 var(--serif); }
-.artist-letter blockquote p, .ripple-letter blockquote p { margin-top: 1em; }
-.artist-letter cite, .ripple-letter cite { display: inline-block; color: var(--accent); }
-.artist-letter blockquote footer { margin-top: 1.35em; }
+.ripple-giving .eyebrow { font: 700 .72rem/1.5 var(--sans); letter-spacing: .17em; }
+.ripple-letter blockquote { margin: 0; font: clamp(1.12rem, 2.1vw, 1.5rem)/1.57 var(--serif); }
+.ripple-letter blockquote p { margin-top: 1em; }
+.ripple-letter cite { display: inline-block; color: var(--accent); }
 .ripple-giving { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(20px, 5vw, 76px); margin-top: clamp(38px, 7vw, 88px); padding-top: clamp(22px, 4vw, 44px); border-top: 1px solid var(--line); }
-.artist-profile { grid-area: profile; display: grid; gap: 20px; padding: clamp(16px, 2vw, 27px); border: 1px solid var(--line); background: var(--paper); }
-.artist-biography { padding-top: 17px; border-top: 1px solid var(--line); }
-.artist-profile p + p { margin-top: 1em; }
-.artist-profile h2 { font-size: clamp(2.15rem, 3vw, 3.4rem); }
-.artist-portrait { display: block; width: min(100%, 340px); height: auto; margin-top: 18px; border: 1px solid var(--line); }
-@media (max-width: 959px) {
-  .artist-layout { grid-template-areas: "profile" "note"; grid-template-columns: minmax(0, 1fr); }
-  .artist-profile { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: start; gap: clamp(22px, 4vw, 44px); }
-  .artist-biography { padding-top: 0; border-top: 0; }
-  .artist-portrait { width: min(100%, 300px); }
-}
-@media (max-width: 600px) {
-  .artist-profile { grid-template-columns: minmax(0, 1fr); gap: 17px; }
-  .artist-profile-heading { display: grid; justify-items: center; text-align: center; }
-  .artist-profile .artist-portrait { width: min(100%, 220px); }
-  .artist-biography { padding-top: 16px; border-top: 1px solid var(--line); }
-}
 .ripple-opening { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; gap: clamp(24px, 6vw, 88px); }
 .ripple-letter { margin: 0; padding: clamp(20px, 4vw, 53px); background: #f5eee1; border: 1px solid var(--line); box-shadow: 0 14px 35px #55433216; }
 .ripple-letter-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
@@ -362,6 +355,9 @@ dd { margin: 0; }
 .dialog-heading button { padding: 6px 10px; white-space: nowrap; background: var(--paper); color: var(--ink); border: 1px solid var(--line); }
 .terms-text { padding: clamp(16px, 4vw, 34px); overflow-wrap: anywhere; }
 .terms-plain { white-space: pre-wrap; }
+.terms-page { max-width: 860px; }
+.terms-page .terms-text { padding-inline: 0; }
+.terms-page .notice-sections h2 { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
 .notice-intro { padding: clamp(14px, 3vw, 24px); background: var(--wall); border: 1px solid var(--line); }
 .notice-operator { font: 1.7rem/1.2 var(--serif); }
 .notice-intro .muted { margin-top: 6px; font-size: .9rem; }
@@ -370,7 +366,7 @@ dd { margin: 0; }
 .notice-details dt { font-size: .83rem; }
 .notice-details dd { margin-top: 2px; }
 .notice-sections section { margin-top: 24px; padding-top: 18px; border-top: 1px solid var(--line); }
-.notice-sections h3 { margin-bottom: 10px; }
+.notice-sections :is(h2, h3) { margin-bottom: 10px; }
 .notice-sections p + p, .notice-sections li + li { margin-top: .75em; }
 .notice-sections ul { margin: 12px 0 0; padding-left: 21px; }
 .notice-contact { margin-top: 24px; padding: 15px; background: var(--wall); }

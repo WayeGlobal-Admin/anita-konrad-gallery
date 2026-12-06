@@ -21,7 +21,7 @@ export default function Navigation({ lang }) {
   const base = pathname.replace(/^\/de(?=\/|$)/, '') || '/';
   const links = nav(lang);
   const inCollection = base.startsWith('/artworks/');
-  const switchable = inCollection || links.some(([path]) => path === base);
+  const switchable = inCollection || base === '/terms' || links.some(([path]) => path === base);
 
   useLayoutEffect(() => {
     const element = navigation.current;

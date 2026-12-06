@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import Link from 'next/link';
 import { description, name, origin } from '../lib/site';
 import { localPath } from '../lib/language';
 import Navigation from './navigation';
@@ -22,12 +23,16 @@ export default function GalleryLayout({ children, lang }) {
       <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     </head>
     <body>
-    <a className="skip" href="#main">{lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
-    <header className="bar gallery-nav">
-      <Brand lang={lang} />
-      <Suspense fallback={null}><Navigation lang={lang} /></Suspense>
-    </header>
-    <main id="main">{children}</main>
-    <footer className="bar footer"><Brand lang={lang} /><a className="text-link" href={localPath('/enquiry', lang)}>{lang === 'de' ? 'Anfrage' : 'Enquire'} ↗</a></footer>
-  </body></html>;
+      <a className="skip" href="#main">{lang === 'de' ? 'Zum Inhalt' : 'Skip to content'}</a>
+      <header className="bar gallery-nav">
+        <Brand lang={lang} />
+        <Suspense fallback={null}><Navigation lang={lang} /></Suspense>
+      </header>
+      <main id="main">{children}</main>
+      <footer className="site-footer">
+        <p>© 2026 Waye Global LLC <span aria-hidden="true">·</span> {lang === 'de' ? 'Alle Rechte vorbehalten' : 'All rights reserved'}</p>
+        <Link className="text-link" href={localPath('/terms', lang)}>{lang === 'de' ? 'Geschäftsbedingungen' : 'Terms and Conditions'}</Link>
+      </footer>
+    </body>
+  </html>;
 }

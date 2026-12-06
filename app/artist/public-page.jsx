@@ -1,10 +1,12 @@
 import Image from 'next/image';
-import portrait from '../../public/Anita Konrad.jpg';
+import portrait from '../../public/Anita Konrad.jpeg';
 import { alternates } from '../../lib/language';
+import './artist.css';
 
 const copy = {
   en: {
-    eyebrow: "Anita Konrad · An Artist's Note", title: 'Beyond the Canvas', noteTitle: "Artist's note", label: 'Artist · Germany',
+    eyebrow: 'Anita Konrad · An Artist’s Note', title: ['Beyond', 'the Canvas'], label: 'Artist · Germany',
+    portraitAlt: 'Portrait of Anita Konrad', quotes: ['“', '”'],
     note: [
       'I have never believed that art needs to explain everything.',
       'Sometimes, a single expression, a movement, or a fleeting feeling can say more than words ever could. I am drawn to those moments that stay with us: the emotions we cannot quite name, the contrasts we find within ourselves, and the beauty that emerges when things are not perfectly defined.',
@@ -20,7 +22,8 @@ const copy = {
     ],
   },
   de: {
-    eyebrow: 'Anita Konrad · Gedanken der Künstlerin', title: 'Jenseits der Leinwand', noteTitle: 'Gedanken der Künstlerin', label: 'Künstlerin · Deutschland',
+    eyebrow: 'Anita Konrad · Gedanken der Künstlerin', title: ['Jenseits', 'der Leinwand'], label: 'Künstlerin · Deutschland',
+    portraitAlt: 'Porträt von Anita Konrad', quotes: ['„', '“'],
     note: [
       'Ich habe nie geglaubt, dass Kunst alles erklären muss.',
       'Manchmal kann ein einziger Ausdruck, eine Bewegung oder ein flüchtiges Gefühl mehr sagen, als Worte es je könnten. Mich ziehen jene Momente an, die uns im Gedächtnis bleiben: Gefühle, die wir kaum benennen können, Gegensätze, die wir in uns selbst entdecken, und die Schönheit, die entsteht, wenn sich etwas nicht eindeutig einordnen lässt.',
@@ -39,29 +42,43 @@ const copy = {
 
 export async function pageMetadata(props, lang = 'en') {
   const t = copy[lang];
-  return { title: t.title, description: t.about[0], alternates: alternates('/artist', lang) };
+  return { title: t.title.join(' '), description: t.about[0], alternates: alternates('/artist', lang) };
 }
 
 export default function Artist(props, lang = 'en') {
   const t = copy[lang];
-  return <div className="shell section artist-page">
-    <header className="story-header"><p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1></header>
-    <div className="artist-layout">
-      <section className="artist-profile" aria-labelledby="artist-profile">
-        <header className="artist-profile-heading">
-          <p className="eyebrow">{t.label}</p><h2 id="artist-profile">Anita Konrad</h2>
-          <Image className="artist-portrait" src={portrait} alt={lang === 'de' ? 'Porträt von Anita Konrad' : 'Portrait of Anita Konrad'}
-            sizes="(max-width: 600px) 220px, (max-width: 959px) 300px, 340px" placeholder="blur" />
-        </header>
-        <div className="artist-biography">{t.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
-      </section>
-      <section className="artist-letter" aria-labelledby="artist-note">
-        <h2 id="artist-note" className="eyebrow">{t.noteTitle}</h2>
+  const [opening, ...paragraphs] = t.note;
+  const closing = paragraphs.pop();
+
+  return <article className="artist-page" aria-labelledby="artist-note-title">
+    <section className="artist-profile" aria-labelledby="artist-name">
+      <figure className="artist-figure">
+        <div className="artist-mount">
+          <Image className="artist-portrait" src={portrait} alt={t.portraitAlt} preload
+            sizes="(max-width: 390px) 74vw, (max-width: 700px) 288px, (max-width: 1200px) 29vw, 390px" placeholder="blur" />
+        </div>
+        <figcaption className="artist-caption">
+          <p id="artist-name">Anita Konrad</p>
+          <p className="eyebrow">{t.label}</p>
+        </figcaption>
+      </figure>
+      <div className="artist-biography">{t.about.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}</div>
+    </section>
+    <section className="artist-note" aria-labelledby="artist-note-title">
+      <header className="artist-note-heading">
+        <p className="eyebrow">{t.eyebrow}</p>
+        <h1 id="artist-note-title">{t.title[0]} <em>{t.title[1]}</em></h1>
+      </header>
+      <figure className="artist-letter">
         <blockquote>
-          {t.note.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          <footer><cite>Anita Konrad</cite></footer>
+          <p className="artist-note-opening"><span aria-hidden="true">{t.quotes[0]}</span>{opening}</p>
+          <div className="artist-note-body">
+            {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <p className="artist-note-closing">{closing}<span aria-hidden="true">{t.quotes[1]}</span></p>
         </blockquote>
-      </section>
-    </div>
-  </div>;
+        <figcaption className="artist-note-signature">Anita Konrad</figcaption>
+      </figure>
+    </section>
+  </article>;
 }
