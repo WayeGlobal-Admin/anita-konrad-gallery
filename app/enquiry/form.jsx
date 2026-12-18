@@ -7,7 +7,7 @@ const emailAddress = 'info@wayeglobal.com';
 const copy = {
   en: {
     name: 'Name', email: 'Email', painting: 'Painting', several: 'Several paintings', general: 'General enquiry', choose: 'Choose the paintings', viewArtwork: 'Open artwork in a new tab:' ,
-    country: 'Delivery country', message: 'Message', placeholder: 'How much will you pay for this painting?', accept: 'I have read and accept the', terms: 'Artwork Notice and Terms of Enquiry',
+    country: 'Delivery country', message: 'Message', placeholder: 'Add comments', accept: 'I have read and accept the', terms: 'Artwork Notice and Terms of Enquiry',
     prepare: 'Prepare enquiry', privacy: 'Your details are used only to reply to you.', ready: 'Your enquiry is ready', copy: 'Copy enquiry',
     copied: 'Enquiry copied.', copyError: 'Select and copy the text in the box below.', to: 'Send it to', close: 'Close',
     invalid: 'Please add your name, a valid email address and a short message.',
@@ -17,7 +17,7 @@ const copy = {
   },
   de: {
     name: 'Name', email: 'E-Mail', painting: 'Gemälde', several: 'Mehrere Gemälde', general: 'Allgemeine Anfrage', choose: 'Gemälde auswählen', viewArtwork: 'Gemälde in einem neuen Tab öffnen:',
-    country: 'Lieferland', message: 'Nachricht', placeholder: 'Wie viel möchten Sie für dieses Gemälde bezahlen?', accept: 'Ich habe den folgenden Hinweis gelesen und akzeptiere die Bedingungen:',
+    country: 'Lieferland', message: 'Nachricht', placeholder: 'Kommentar hinzufügen', accept: 'Ich habe den folgenden Hinweis gelesen und akzeptiere die Bedingungen:',
     terms: 'Hinweise zu den Kunstwerken und Anfragebedingungen',
     prepare: 'Anfrage vorbereiten', privacy: 'Wir verwenden Ihre Angaben ausschließlich, um Ihnen zu antworten.',
     ready: 'Ihre Anfrage ist bereit', copy: 'Anfrage kopieren', copied: 'Anfrage kopiert.',
