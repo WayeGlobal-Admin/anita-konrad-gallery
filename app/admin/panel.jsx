@@ -51,10 +51,11 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     const fields = Object.fromEntries(
-      ['title', 'category', 'status', 'alt', 'technique', 'inspiration', 'credit'].map((name) => [name, form.get(name)])
+      ['title', 'code', 'category', 'status', 'alt', 'technique', 'inspiration', 'description', 'credit'].map((name) => [name, form.get(name)])
     );
-    fields.german = Object.fromEntries(['title', 'alt', 'technique', 'inspiration', 'credit'].map((key) => [key, form.get('de-' + key)]));
-    fields.size = ['dimension1', 'dimension2'].map((name) => Number(form.get(name)));
+    fields.german = Object.fromEntries(['title', 'alt', 'technique', 'inspiration', 'description', 'credit'].map((key) => [key, form.get('de-' + key)]));
+    const dimensions = ['dimension1', 'dimension2'].map((name) => form.get(name));
+    fields.size = dimensions.every((value) => value === '') ? null : dimensions.map(Number);
     onSave({ action: 'save', slug: art?.slug, fields }, form.get('image'));
   }
 
@@ -71,6 +72,7 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
       </div>
       <div className="admin-form">
         <label>Title<input name="title" defaultValue={art?.title} maxLength={120} required /></label>
+        <label>Artwork code<input name="code" defaultValue={art?.code} maxLength={24} /></label>
         <div className="admin-fields">
           <label>Category<select name="category" defaultValue={art?.category || categories[0]}>
             {categories.map((category) => <option key={category}>{category}</option>)}
@@ -80,18 +82,20 @@ function ArtworkEditor({ art, categories, busy, onSave, onClose }) {
           </select></label>
         </div>
         <div className="admin-fields">
-          <label>First dimension (cm)<input name="dimension1" type="number" min="0.01" max="10000" step="any" defaultValue={art?.size[0]} required /></label>
-          <label>Second dimension (cm)<input name="dimension2" type="number" min="0.01" max="10000" step="any" defaultValue={art?.size[1]} required /></label>
+          <label>First dimension (cm)<input name="dimension1" type="number" min="0.01" max="10000" step="any" defaultValue={art?.size?.[0]} /></label>
+          <label>Second dimension (cm)<input name="dimension2" type="number" min="0.01" max="10000" step="any" defaultValue={art?.size?.[1]} /></label>
         </div>
         <label>Image description<input name="alt" defaultValue={art?.alt} maxLength={250} required /></label>
         <label>Technique<textarea name="technique" defaultValue={art?.technique} maxLength={1500} rows={2} /></label>
         <label>Inspiration<textarea name="inspiration" defaultValue={art?.inspiration} maxLength={2500} rows={3} /></label>
+        <label>About the artwork<textarea name="description" defaultValue={art?.description} maxLength={2500} rows={3} /></label>
         <label>Credit<input name="credit" defaultValue={art?.credit} maxLength={150} /></label>
         <fieldset className="artwork-translations"><legend>German catalog copy</legend>
           <label>German title<input name="de-title" defaultValue={german.title} maxLength={120} /></label>
           <label>German image description<input name="de-alt" defaultValue={german.alt} maxLength={250} /></label>
           <label>German technique<textarea name="de-technique" defaultValue={german.technique} maxLength={1500} rows={2} /></label>
           <label>German inspiration<textarea name="de-inspiration" defaultValue={german.inspiration} maxLength={2500} rows={3} /></label>
+          <label>About the artwork in German<textarea name="de-description" defaultValue={german.description} maxLength={2500} rows={3} /></label>
           <label>German credit<input name="de-credit" defaultValue={german.credit} maxLength={150} /></label>
         </fieldset>
         <div className="admin-row"><button className="button" disabled={busy}>{busy ? 'Saving…' : 'Save artwork'}</button>{art && <Link className="text-link" href={'/admin/preview/' + art.slug} target="_blank" prefetch={false}>Preview saved artwork <span className="link-arrow" aria-hidden="true" /></Link>}</div>

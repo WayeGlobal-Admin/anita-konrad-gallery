@@ -1,7 +1,7 @@
 import { categoryName, localPath } from '../../../lib/language';
 import Link from 'next/link';
 import { headers } from 'next/headers';
-import { artworkPath, inches, origin, size } from '../../../lib/site';
+import { artworkPath, origin } from '../../../lib/site';
 import { Card, Painting } from '../../gallery';
 import ArtworkZoom from '../../artwork-zoom';
 
@@ -16,6 +16,7 @@ export default async function ArtworkDetail({ art, related = [], description, la
     url: new URL(localPath(artworkPath(art), lang), origin).href,
     image: new URL(art.src, origin).href,
     ...(art.credit ? { creditText: art.credit } : { creator: { '@type': 'Person', name: 'Anita Konrad' } }),
+    ...(art.code ? { identifier: art.code } : {}),
     ...(art.technique ? { artMedium: art.technique } : {}),
   };
   return <div className="shell section artwork">
@@ -29,12 +30,13 @@ export default async function ArtworkDetail({ art, related = [], description, la
         <Painting art={art} lang={lang} sizes="(max-width: 760px) 88vw, 50vw" preload />
       </ArtworkZoom></figure>
       <div className="detail-copy">
-        <p className="eyebrow">{categoryName(art.category, lang)}</p><h1>{art.title}</h1><p className="muted">{art.credit || 'Anita Konrad'}</p>
-        <dl>
-          <div><dt>{de ? 'Größe' : 'Size'}</dt><dd>{size(art, lang)} <span className="muted">/ {inches(art, lang)}</span>{art.dimensionsFromFilename && <small>{de ? 'Maße laut Dateiname im Archiv.' : 'Dimensions from the archive filename.'}</small>}</dd></div>
+        {art.code && <p className="eyebrow">{art.code}</p>}
+        <h1>{art.title}</h1><p className="muted">{art.credit || 'Anita Konrad'}</p>
+        {art.description && <p className="intro">{art.description}</p>}
+        {(art.technique || art.inspiration) && <dl>
           {art.technique && <div><dt>{de ? 'Technik' : 'Technique'}</dt><dd>{art.technique}</dd></div>}
           {art.inspiration && <div><dt>Inspiration</dt><dd>{art.inspiration}</dd></div>}
-        </dl>
+        </dl>}
         {!preview && <Link className="button" href={localPath('/enquiry', lang) + '?artwork=' + encodeURIComponent(art.slug)}>{de ? 'Zu diesem Gemälde anfragen' : 'Enquire about this artwork'} <span className="link-arrow" aria-hidden="true" /></Link>}
       </div>
     </div>

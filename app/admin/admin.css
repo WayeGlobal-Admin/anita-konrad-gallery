@@ -8,7 +8,7 @@
 .admin-form { display: grid; gap: 14px; }
 .admin-login .admin-form { max-width: 380px; margin-top: 24px; }
 .admin label, .admin-login label { display: grid; gap: 5px; font-weight: 600; }
-.admin input, .admin textarea, .admin select, .admin-login input { font: inherit; padding: 8px 10px; max-width: 100%; border: 1px solid #a89c8f; background: white; color: var(--ink); }
+.admin input, .admin textarea, .admin select, .admin-login input { font: inherit; padding: 8px 10px; max-width: 100%; border: 1px solid var(--control-line); background: var(--paper); color: var(--ink); }
 .admin-order { margin-block: 18px 0; padding: 0; list-style: none; }
 .admin-order li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .admin-order .artwork-image { flex: none; width: 66px; height: 56px; }
@@ -18,7 +18,7 @@
 .admin-item-title small { text-transform: capitalize; }
 .admin-item-actions { flex-wrap: nowrap; gap: 4px; }
 .admin-item-actions button { padding-inline: 8px; }
-.admin-editor { border: 1px solid var(--line); background: #f3eee6; padding: clamp(12px, 3vw, 28px); margin-bottom: 23px; }
+.admin-editor { border: 1px solid var(--line); background: var(--wall); padding: clamp(12px, 3vw, 28px); margin-bottom: 23px; }
 .admin-editor > .admin-row { justify-content: space-between; margin-bottom: 18px; }
 .admin-edit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .admin-edit-grid :is(input, select, textarea) { width: 100%; min-width: 0; }

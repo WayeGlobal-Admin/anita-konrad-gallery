@@ -16,7 +16,7 @@ const loadArtwork = cache(async (slug) => {
 });
 
 function artworkDescription(art, lang) {
-  return art.inspiration || art.alt + (lang === 'de' ? ' aus dem Archiv von Anita Konrad.' : ' from the Art by Anita Konrad archive.');
+  return art.description || art.inspiration || art.alt + (lang === 'de' ? ' aus dem Archiv von Anita Konrad.' : ' from the Art by Anita Konrad archive.');
 }
 
 export async function pageMetadata({ params }, lang = 'en') {

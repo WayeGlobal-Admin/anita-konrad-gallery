@@ -1,10 +1,11 @@
 import { localizeArtwork } from '../lib/artwork-german';
 import { alternates, localPath } from '../lib/language';
 import Link from 'next/link';
-import { artworkPath, description, name, size } from '../lib/site';
+import { artworkPath, description, name } from '../lib/site';
 import { readPublished } from '../lib/gallery-store';
 import { Card, Painting } from './gallery';
 import ArtworkZoom from './artwork-zoom';
+import ArtworkTicker from './artwork-ticker';
 
 
 export async function pageMetadata(props, lang = 'en') {
@@ -17,7 +18,7 @@ export async function pageMetadata(props, lang = 'en') {
 }
 
 export default async function Home(props, lang = 'en') {
-  const { hero, featured } = await readPublished();
+  const { artworks, hero, featured } = await readPublished();
   const display = hero && localizeArtwork(hero, lang);
     const de = lang === 'de';
   return <>
@@ -33,10 +34,13 @@ export default async function Home(props, lang = 'en') {
           <ArtworkZoom art={display} lang={lang}>
             <Link className="framed" href={localPath(artworkPath(hero), lang)}><Painting art={display} lang={lang} preload sizes="(max-width: 700px) 90vw, 55vw" /></Link>
           </ArtworkZoom>
-          <figcaption><Link href={localPath(artworkPath(hero), lang)}>{display.title}</Link><span>{size(hero, lang)}</span></figcaption>
+          <figcaption><Link href={localPath(artworkPath(hero), lang)}>{display.title}</Link>{hero.code && <span>{hero.code}</span>}</figcaption>
         </figure>}
       </div>
     </section>
+    {artworks.length >= 5 && <ArtworkTicker works={artworks.map((art) => ({
+      slug: art.slug, code: art.code, title: localizeArtwork(art, lang).title,
+    }))} />}
     {featured.length > 0 && <section id="exhibition" className="shell section">
       <div className="section-head">
         <div><p className="eyebrow">{de ? 'DIE AUSSTELLUNG' : 'THE EXHIBITION'}</p><h2>{de ? 'Ausgewählte Werke' : 'Selected works'}</h2></div>

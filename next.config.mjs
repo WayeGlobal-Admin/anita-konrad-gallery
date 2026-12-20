@@ -14,7 +14,7 @@ const privateFiles = ['./Archiv/**/*', './.gallery-data/**/*', './.env*'];
 export default {
   poweredByHeader: false,
   outputFileTracingExcludes: { '/*': privateFiles, 'next-server': privateFiles },
-  outputFileTracingIncludes: { '/gallery-media/*': ['./seed-images/**/*.webp'] },
+  outputFileTracingIncludes: { '/gallery-media/*': ['./seed-images/**/*.webp', './seed-images/**/*.jpg'] },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },

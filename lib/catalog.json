@@ -1,7 +1,7 @@
 [
   {
     "slug": "autumn-skyline",
-    "title": "Autumn Skyline",
+    "title": "Gilded City",
     "category": "Cityscapes",
     "alt": "An autumn skyline reflected in water",
     "src": "/artworks/autumn-skyline.webp",
@@ -13,11 +13,17 @@
     ],
     "technique": "Painted with metallic acrylic paint using a palette knife.",
     "inspiration": "Born of imagination. The autumn skyline of a city finds its echo in the water.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 005",
+    "description": "Copper, ochre and turquoise shape a city at the water’s edge. Two golden trees catch the eye where the skyline gives way to its reflection.",
+    "german": {
+      "title": "Goldene Stadt",
+      "description": "Kupfer, Ocker und Türkis prägen eine Stadt am Wasser. Zwei goldene Bäume ziehen den Blick dorthin, wo die Stadtsilhouette in ihr Spiegelbild übergeht."
+    }
   },
   {
     "slug": "a-symbol-of-freedom",
-    "title": "A Symbol of Freedom",
+    "title": "Net and Sea",
     "category": "Abstract",
     "alt": "An abstract composition with torn netting",
     "src": "/artworks/a-symbol-of-freedom.webp",
@@ -29,11 +35,17 @@
     ],
     "technique": "Acrylic paint, filler, netting and coffee substitute.",
     "inspiration": "A torn net becomes a symbol of freedom.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 013",
+    "description": "A pattern like fish scales crosses blue, turquoise and yellow water. Dark forms break the surface beneath the fine mesh.",
+    "german": {
+      "title": "Netz und Meer",
+      "description": "Ein Muster aus feinen Maschen zieht sich wie Fischschuppen über blaues, türkises und gelbes Wasser. Unter dem Netz durchbrechen dunkle Formen die Oberfläche."
+    }
   },
   {
     "slug": "autumn-in-the-alps",
-    "title": "Autumn in the Alps",
+    "title": "First Frost",
     "category": "Landscapes",
     "alt": "An Alpine mountain landscape in autumn",
     "src": "/artworks/autumn-in-the-alps.webp",
@@ -45,7 +57,13 @@
     ],
     "technique": "Mountain landscape painted with a palette knife; autumn leaves painted with metallic paint.",
     "inspiration": "The Alps in autumn – the season finds its expression in the landscape.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 011",
+    "description": "A pale moon hangs above snowy peaks, with a few remaining autumn leaves in the foreground. This colder view is the companion to Spring at the Lake.",
+    "german": {
+      "title": "Erster Frost",
+      "description": "Über verschneiten Gipfeln steht ein blasser Mond, im Vordergrund hängen noch einige Herbstblätter. Diese kühle Ansicht ist das Gegenstück zu Frühling am See."
+    }
   },
   {
     "slug": "colours-in-motion",
@@ -65,7 +83,7 @@
   },
   {
     "slug": "textured-blossoms",
-    "title": "Textured Blossoms",
+    "title": "In Full Bloom",
     "category": "Florals",
     "alt": "Raised blossoms painted in acrylic",
     "src": "/artworks/textured-blossoms.webp",
@@ -77,11 +95,17 @@
     ],
     "technique": "Blossoms shaped with modelling paste and painted with acrylic paint.",
     "inspiration": "Blossoms to discover with your hands – a painting to explore through touch.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 003",
+    "description": "Raised peonies, dahlias, roses and cornflowers spill across a woman’s face. Their thick ridges catch the light, bringing the floral crown forward from the painted figure.",
+    "german": {
+      "title": "In voller Blüte",
+      "description": "Erhabene Pfingstrosen, Dahlien, Rosen und Kornblumen verdecken Teile eines Frauengesichts. Das Licht fällt auf die plastischen Blüten und hebt die Krone von der gemalten Figur ab."
+    }
   },
   {
     "slug": "dance-among-the-stars",
-    "title": "Dance Among the Stars",
+    "title": "Weightless",
     "category": "Figures",
     "alt": "A dancer in a starry composition",
     "src": "/artworks/dance-among-the-stars.webp",
@@ -93,11 +117,17 @@
     ],
     "technique": "Tissue paper, acrylic paint and pearlescent paint.",
     "inspiration": "A dance among the stars, captured in imagination.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 001",
+    "description": "A dancer opens her arms above a star-filled floor. Folds of crumpled paper rise from her pearl-coloured gown and cast shadows across the canvas.",
+    "german": {
+      "title": "Schwerelos",
+      "description": "Eine Tänzerin breitet die Arme über einem Sternenhimmel aus. Zerknittertes Papier hebt sich in Falten aus ihrem perlmuttfarbenen Kleid und wirft Schatten auf die Leinwand."
+    }
   },
   {
     "slug": "bavarian-stag",
-    "title": "Bavarian Stag",
+    "title": "Winter Stag",
     "category": "Wildlife",
     "alt": "A stag in a textured landscape",
     "src": "/artworks/bavarian-stag.webp",
@@ -109,11 +139,17 @@
     ],
     "technique": "Background landscape sculpted with coarse texture paste and finished with acrylic paint.",
     "inspiration": "An emblematic animal brings the spirit of Bavarian culture into the painting.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 019",
+    "description": "The stag’s black silhouette stands against a snowy slope and a pale moon. Splashes around the antlers and white flecks across the body suggest falling snow.",
+    "german": {
+      "title": "Hirsch im Schnee",
+      "description": "Die schwarze Silhouette des Hirsches hebt sich von einem verschneiten Hang und einem blassen Mond ab. Farbspritzer am Geweih und weiße Tupfen auf dem Körper erinnern an fallenden Schnee."
+    }
   },
   {
     "slug": "spring-in-the-alps",
-    "title": "Spring in the Alps",
+    "title": "Spring at the Lake",
     "category": "Landscapes",
     "alt": "An Alpine landscape in spring",
     "src": "/artworks/spring-in-the-alps.webp",
@@ -125,11 +161,17 @@
     ],
     "technique": "Alpine landscape painted with a palette knife.",
     "inspiration": "Spring in the Alps – a landscape imbued with new beginnings.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 010",
+    "description": "Pink blossom frames blue mountain peaks and a low sun. The lake reflects the scene. First Frost depicts the same view in winter.",
+    "german": {
+      "title": "Frühling am See",
+      "description": "Rosa Blüten rahmen blaue Berggipfel und eine tief stehende Sonne. Der See spiegelt die Landschaft. Erster Frost zeigt dieselbe Aussicht im Winter."
+    }
   },
   {
     "slug": "the-modern-woman",
-    "title": "The Modern Woman",
+    "title": "Two Gardens · Left Panel",
     "category": "Figures",
     "alt": "A composition with gold acrylic accents",
     "src": "/artworks/the-modern-woman.webp",
@@ -141,11 +183,17 @@
     ],
     "technique": "Acrylic paint with gold accents.",
     "inspiration": "The modern woman – a portrait of her time.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 002",
+    "description": "The left panel of Two Gardens sets a quiet face against blocks of rose, umber and black. Paint drips lead the eye down the canvas, giving this half of the diptych its restless quality.",
+    "german": {
+      "title": "Zwei Gärten · Linkes Bild",
+      "description": "Das linke Bild von Zwei Gärten zeigt ein stilles Gesicht zwischen Flächen in Rosé, Umbra und Schwarz. Herablaufende Farbe verleiht dieser Hälfte des Diptychons ihre Unruhe."
+    }
   },
   {
     "slug": "living-tradition",
-    "title": "Living Tradition",
+    "title": "Two Gardens · Right Panel",
     "category": "Figures",
     "alt": "A composition with sculpted acrylic flowers",
     "src": "/artworks/living-tradition.webp",
@@ -157,11 +205,17 @@
     ],
     "technique": "Flowers sculpted with texture paste and finished with acrylic paint.",
     "inspiration": "The traditional woman – an image of living tradition.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 002",
+    "description": "In the right panel of Two Gardens, blue delphiniums and cream roses frame a quiet face. The floral crown balances the restless colours and lines of the left panel.",
+    "german": {
+      "title": "Zwei Gärten · Rechtes Bild",
+      "description": "Im rechten Bild von Zwei Gärten rahmen blauer Rittersporn und cremefarbene Rosen ein stilles Gesicht. Die Blütenkrone bildet das ruhige Gegenstück zu den bewegten Farben und Linien des linken Bildes."
+    }
   },
   {
     "slug": "bavarian-deer",
-    "title": "Bavarian Deer",
+    "title": "Fawn",
     "category": "Wildlife",
     "alt": "A modern interpretation of a deer",
     "src": "/artworks/bavarian-deer.webp",
@@ -173,11 +227,17 @@
     ],
     "technique": "Acrylic paint applied with a palette knife.",
     "inspiration": "An emblematic animal of Bavarian culture, reimagined in a modern visual language.",
-    "credit": "Drawing by Helena"
+    "credit": "Drawing by Helena",
+    "code": "AK 018",
+    "description": "A young deer meets the viewer’s gaze amid bold blocks of blue, pink and orange. Its spotted coat trails into drips near the lower edge.",
+    "german": {
+      "title": "Kitz",
+      "description": "Ein junges Reh blickt aus kräftigen blauen, rosafarbenen und orangefarbenen Flächen zum Betrachter. Am unteren Bildrand geht sein geflecktes Fell in Farbspuren über."
+    }
   },
   {
     "slug": "elegance",
-    "title": "Elegance",
+    "title": "Gold Rain",
     "category": "Abstract",
     "alt": "A monochrome composition with gold acrylic",
     "src": "/artworks/elegance.webp",
@@ -189,7 +249,13 @@
     ],
     "technique": "Modelling paste and gold acrylic paint.",
     "inspiration": "Elegance finds its expression in the painting.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 007",
+    "description": "Raised gold roses cascade between light and dark areas. A few blossoms fall away from the cluster and draw the eye towards the lower edge.",
+    "german": {
+      "title": "Goldregen",
+      "description": "Erhabene goldene Rosen fallen über helle und dunkle Flächen hinweg. Einzelne Blüten lösen sich aus der Gruppe und lenken den Blick zum unteren Bildrand."
+    }
   },
   {
     "slug": "sunset-by-the-sea",
@@ -209,7 +275,7 @@
   },
   {
     "slug": "old-city-modern-view",
-    "title": "Old City, Modern View",
+    "title": "Golden October",
     "category": "Cityscapes",
     "alt": "Historic buildings painted in a modern style",
     "src": "/artworks/old-city-modern-view.webp",
@@ -221,7 +287,13 @@
     ],
     "technique": "Acrylic paint.",
     "inspiration": "Historic buildings in a modern painting style – the past seen through the eyes of the present.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 009",
+    "description": "Church towers rise between two trees in autumn colour. Their reflections pull the old town’s ochre, rust and grey tones into the river below.",
+    "german": {
+      "title": "Goldener Oktober",
+      "description": "Zwischen zwei herbstlich gefärbten Bäumen ragen Kirchtürme empor. Ihre Spiegelungen lassen die Ocker-, Rost- und Grautöne der Altstadt in den Fluss übergehen."
+    }
   },
   {
     "slug": "summer-by-the-sea",
@@ -273,7 +345,7 @@
   },
   {
     "slug": "abstract-blossom",
-    "title": "Abstract Blossom",
+    "title": "Held Light",
     "category": "Florals",
     "alt": "An abstract blossom with raised gold lines",
     "src": "/artworks/abstract-blossom.webp",
@@ -285,11 +357,17 @@
     ],
     "technique": "Hot-glue technique and acrylic paint; glue lines painted gold.",
     "inspiration": "A blossom, translated into the language of abstraction.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 006",
+    "description": "Fine raised gold lines trace blue, violet and coral petals against a pale blue ground, recalling the leadwork of a stained-glass window.",
+    "german": {
+      "title": "Gefasstes Licht",
+      "description": "Feine erhabene Goldlinien umrahmen blaue, violette und korallenfarbene Blütenblätter auf hellblauem Grund. Das Liniennetz erinnert an die Bleiruten eines Glasfensters."
+    }
   },
   {
     "slug": "spring-meadow",
-    "title": "Spring Meadow",
+    "title": "Meadow Sky",
     "category": "Florals",
     "alt": "A spring meadow in acrylic",
     "src": "/artworks/spring-meadow.webp",
@@ -301,7 +379,13 @@
     ],
     "technique": "Acrylic paint applied with a brush.",
     "inspiration": "A spring meadow brings childhood memories into bloom.",
-    "credit": ""
+    "credit": "",
+    "code": "AK 016",
+    "description": "Seen from ground level, wildflowers lean into an opening of summer sky. A small blue dragonfly hovers at the centre.",
+    "german": {
+      "title": "Wiesenhimmel",
+      "description": "Aus der Bodenperspektive neigen sich Wildblumen in ein Stück offenen Sommerhimmel. In der Mitte schwebt eine kleine blaue Libelle."
+    }
   },
   {
     "slug": "winter-lake",
@@ -317,6 +401,142 @@
     ],
     "technique": "",
     "inspiration": "",
-    "credit": ""
+    "credit": "",
+    "description": "Blue water and a pale winter shoreline are separated by bands of white and turquoise.",
+    "german": {
+      "description": "Blaue Wasserflächen und ein helles winterliches Ufer sind durch weiße und türkise Farbbänder gegliedert."
+    }
+  },
+  {
+    "slug": "red-in-the-rain",
+    "title": "Red in the Rain",
+    "code": "AK 004",
+    "category": "Figures",
+    "alt": "Red umbrella reflected in a wet street between grey buildings",
+    "image": "red-in-the-rain.jpg",
+    "src": "/gallery-media/red-in-the-rain.jpg",
+    "width": 1500,
+    "height": 1183,
+    "size": null,
+    "technique": "Palette knife on canvas, black frame",
+    "inspiration": "",
+    "description": "A woman carrying a red umbrella crosses a street lined with grey and white towers. The umbrella and its reflection in the wet pavement are the only flashes of colour.",
+    "credit": "",
+    "german": {
+      "title": "Rot im Regen",
+      "alt": "Roter Regenschirm, der sich auf einer nassen Straße zwischen grauen Gebäuden spiegelt",
+      "technique": "Spachteltechnik auf Leinwand, schwarzer Rahmen",
+      "description": "Eine Frau mit rotem Regenschirm geht durch eine Straße zwischen grauen und weißen Türmen. Der Schirm und seine Spiegelung auf dem nassen Pflaster sind die einzigen Farbakzente."
+    }
+  },
+  {
+    "slug": "brass-lines",
+    "title": "Brass Lines",
+    "code": "AK 008",
+    "category": "Abstract",
+    "alt": "Diagonal gold bands across black and grey geometric shapes",
+    "image": "brass-lines.jpg",
+    "src": "/gallery-media/brass-lines.jpg",
+    "width": 994,
+    "height": 1500,
+    "size": null,
+    "technique": "Painting on canvas",
+    "inspiration": "",
+    "description": "Metallic bands cross black, slate and pale grey fields in an Art Deco composition. Two sections have a soft marbled texture.",
+    "credit": "",
+    "german": {
+      "title": "Messinglinien",
+      "alt": "Diagonale Goldbänder über schwarzen und grauen geometrischen Formen",
+      "technique": "Malerei auf Leinwand",
+      "description": "Metallisch glänzende Bänder kreuzen schwarze, schiefergraue und hellgraue Flächen in einer Komposition im Stil des Art déco. Zwei Felder sind dezent marmoriert."
+    }
+  },
+  {
+    "slug": "ember-sky",
+    "title": "Ember Sky",
+    "code": "AK 012",
+    "category": "Landscapes",
+    "alt": "Textured clouds in orange, saffron and white over a dark horizon",
+    "image": "ember-sky.jpg",
+    "src": "/gallery-media/ember-sky.jpg",
+    "width": 1500,
+    "height": 1480,
+    "size": null,
+    "technique": "Textured painting on canvas",
+    "inspiration": "",
+    "description": "Layers of orange, saffron and white give the sunset clouds depth above a dark horizon. Evening light brings out the texture of the painted surface.",
+    "credit": "",
+    "german": {
+      "title": "Glühender Himmel",
+      "alt": "Strukturierte Wolken in Orange, Safran und Weiß über einem dunklen Horizont",
+      "technique": "Strukturmalerei auf Leinwand",
+      "description": "Schichten in Orange, Safran und Weiß verleihen den Wolken über dem dunklen Horizont Tiefe. Im Abendlicht tritt die Struktur der Malerei besonders hervor."
+    }
+  },
+  {
+    "slug": "where-the-river-turns",
+    "title": "Where the River Turns",
+    "code": "AK 014",
+    "category": "Landscapes",
+    "alt": "Autumn river and small waterfall between red cliffs and copper-coloured trees",
+    "image": "where-the-river-turns.jpg",
+    "src": "/gallery-media/where-the-river-turns.jpg",
+    "width": 1500,
+    "height": 1483,
+    "size": null,
+    "technique": "Painting on canvas",
+    "inspiration": "",
+    "description": "A river bends between red cliffs and autumn woods before spilling over a small waterfall. Loose brushwork gives the water and trees a soft, hazy quality.",
+    "credit": "",
+    "german": {
+      "title": "Wo der Fluss sich wendet",
+      "alt": "Herbstlicher Fluss mit kleinem Wasserfall zwischen roten Felsen und kupferfarbenen Bäumen",
+      "technique": "Malerei auf Leinwand",
+      "description": "Ein Fluss windet sich zwischen roten Felsen und herbstlichen Wäldern, bevor er über einen kleinen Wasserfall stürzt. Der lockere Farbauftrag lässt Wasser und Bäume leicht verschwimmen."
+    }
+  },
+  {
+    "slug": "king-eight",
+    "title": "King Eight",
+    "code": "AK 015",
+    "category": "Wildlife",
+    "alt": "Black cat with a crown and the number eight against a multicoloured background",
+    "image": "king-eight.jpg",
+    "src": "/gallery-media/king-eight.jpg",
+    "width": 1059,
+    "height": 1500,
+    "size": null,
+    "technique": "Painting on canvas",
+    "inspiration": "",
+    "description": "A crowned black cat stands against layers of turquoise, yellow and red. The eight on its chest becomes an infinity sign when turned sideways.",
+    "credit": "",
+    "german": {
+      "title": "König Acht",
+      "alt": "Schwarze Katze mit Krone und der Zahl Acht vor einem mehrfarbigen Hintergrund",
+      "technique": "Malerei auf Leinwand",
+      "description": "Eine gekrönte schwarze Katze hebt sich von Schichten in Türkis, Gelb und Rot ab. Dreht man die Acht auf ihrer Brust zur Seite, wird daraus das Zeichen für Unendlichkeit."
+    }
+  },
+  {
+    "slug": "the-birch-path",
+    "title": "The Birch Path",
+    "code": "AK 017",
+    "category": "Landscapes",
+    "alt": "Country track bordered by white birches and a red maple",
+    "image": "the-birch-path.jpg",
+    "src": "/gallery-media/the-birch-path.jpg",
+    "width": 1500,
+    "height": 1040,
+    "size": null,
+    "technique": "Painting on canvas",
+    "inspiration": "",
+    "description": "A track runs past white birches and a reddening maple towards a late-autumn orchard. The individually painted leaves reward a closer look.",
+    "credit": "",
+    "german": {
+      "title": "Der Birkenweg",
+      "alt": "Feldweg zwischen weißen Birken und einem roten Ahorn",
+      "technique": "Malerei auf Leinwand",
+      "description": "Ein Feldweg führt an weißen Birken und einem rot gefärbten Ahorn vorbei zu einer Obstwiese im Spätherbst. Bei näherem Hinsehen lassen sich die einzeln gemalten Blätter erkennen."
+    }
   }
 ]

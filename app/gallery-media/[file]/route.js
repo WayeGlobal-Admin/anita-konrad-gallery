@@ -14,9 +14,10 @@ export async function GET(request, { params }) {
   }
 
   try {
-    const data = await readImage(art, new URL(request.url).searchParams.get('size') === 'thumb');
+    const thumbnail = new URL(request.url).searchParams.get('size') === 'thumb';
+    const data = await readImage(art, thumbnail);
     return new Response(data, { headers: {
-      'Content-Type': 'image/webp',
+      'Content-Type': !thumbnail && file.endsWith('.jpg') ? 'image/jpeg' : 'image/webp',
       'X-Content-Type-Options': 'nosniff',
       'Cache-Control': art.status === 'published' ? 'public, max-age=0, must-revalidate' : 'private, no-store',
     } });

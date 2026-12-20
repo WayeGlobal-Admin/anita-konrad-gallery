@@ -1,5 +1,7 @@
 'use client';
 
+import { artworkLabel } from '../lib/site';
+
 import { useId, useRef, useState } from 'react';
 import ArtworkImage from './artwork-image';
 import './artwork-zoom.css';
@@ -140,7 +142,7 @@ export default function ArtworkZoom({ art, lang, openOnImage = false, children }
     </div>
     <dialog className="artwork-inspector" ref={dialog} style={zoomStyle} aria-label={art.title} onClose={() => setOpened(false)}>
       <header className="artwork-inspector-header">
-        <span>{art.title}</span>
+        <span>{artworkLabel(art)}</span>
         <button className="artwork-inspector-close" type="button" aria-label={text.close} autoFocus onClick={() => dialog.current.close()}>×</button>
       </header>
       {opened && <Inspection art={art} lang={lang} text={text} />}
