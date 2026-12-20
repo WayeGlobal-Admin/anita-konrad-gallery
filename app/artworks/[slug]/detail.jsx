@@ -35,11 +35,11 @@ export default async function ArtworkDetail({ art, related = [], description, la
           {art.technique && <div><dt>{de ? 'Technik' : 'Technique'}</dt><dd>{art.technique}</dd></div>}
           {art.inspiration && <div><dt>Inspiration</dt><dd>{art.inspiration}</dd></div>}
         </dl>
-        {!preview && <Link className="button" href={localPath('/enquiry', lang) + '?artwork=' + encodeURIComponent(art.slug)}>{de ? 'Zu diesem Gemälde anfragen' : 'Enquire about this artwork'} ↗</Link>}
+        {!preview && <Link className="button" href={localPath('/enquiry', lang) + '?artwork=' + encodeURIComponent(art.slug)}>{de ? 'Zu diesem Gemälde anfragen' : 'Enquire about this artwork'} <span className="link-arrow" aria-hidden="true" /></Link>}
       </div>
     </div>
     {related.length > 0 && <section className="related">
-      <div className="section-head"><h2>{de ? 'Weitere Werke' : 'More ' + art.category.toLowerCase()}</h2><Link className="text-link" href={localPath('/artworks', lang)}>{de ? 'Alle Werke' : 'All works'} ↗</Link></div>
+      <div className="section-head"><h2>{de ? 'Weitere Werke' : 'More ' + art.category.toLowerCase()}</h2><Link className="text-link" href={localPath('/artworks', lang)}>{de ? 'Alle Werke' : 'All works'} <span className="link-arrow" aria-hidden="true" /></Link></div>
       <div className="grid">{related.map((item) => <Card lang={lang} art={item} key={item.slug} />)}</div>
     </section>}
   </div>;

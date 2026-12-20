@@ -15,7 +15,7 @@ export function Card({ art, lang = 'en' }) {
     <ArtworkZoom art={display} lang={lang}>
       <Link className="card" href={localPath(artworkPath(art), lang)}>
         <div className="mount"><Painting art={display} lang={lang} sizes="(max-width: 560px) 86vw, (max-width: 900px) 42vw, 28vw" /></div>
-        <div className="caption"><div><h3>{display.title}</h3><p>{categoryName(art.category, lang)} · {size(art, lang)}</p></div><span aria-hidden="true">↗</span></div>
+        <div className="caption"><div><h3>{display.title}</h3><p>{categoryName(art.category, lang)} · {size(art, lang)}</p></div><span className="link-arrow" aria-hidden="true" /></div>
       </Link>
     </ArtworkZoom>
   </article>;

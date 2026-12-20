@@ -17,8 +17,9 @@ function Brand({ lang }) {
 }
 
 export default function GalleryLayout({ children, lang }) {
-  return <html lang={lang}>
+  return <html lang={lang} translate="no" className="notranslate">
     <head>
+      <meta name="google" content="notranslate" />
       <link rel="describedby" href="/llms.txt" />
       <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     </head>

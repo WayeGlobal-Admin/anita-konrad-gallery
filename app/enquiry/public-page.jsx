@@ -4,7 +4,7 @@ import { enquiryTerms } from '../../lib/enquiry-terms';
 import { localizeArtwork } from '../../lib/artwork-german';
 import EnquiryForm from './form';
 import ArtworkNotice from './artwork-notice';
-import { artworkPath } from '../../lib/site';
+import { artworkPath, galleryEmail } from '../../lib/site';
 
 const copy = {
   en: { eyebrow: 'Private Enquiry', title: 'A painting for your space', write: 'Write to us',
@@ -27,7 +27,7 @@ export default async function Enquiry({ searchParams }, lang = 'en') {
     <div className="editorial">
       <p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1>
       <p className="intro">{t.intro}</p>
-      <div className="enquiry-address"><p className="eyebrow">{t.write}</p><a className="text-link" href="mailto:info@wayeglobal.com">info@wayeglobal.com</a></div>
+      <div className="enquiry-address"><p className="eyebrow">{t.write}</p><a className="text-link" href={'mailto:' + galleryEmail}>{galleryEmail}</a></div>
     </div>
     <EnquiryForm lang={lang} works={artworks.map((art) => {
       const { slug, title } = localizeArtwork(art, lang);
