@@ -15,12 +15,6 @@ const home = {
     description: 'Landscapes, figures, florals and abstract works, each painted by hand and each the only one of its kind.',
     collection: 'Enter the collection',
     enquiry: 'Private enquiry',
-    practice: 'How she paints',
-    convictions: 'Six convictions behind every canvas',
-    principles: [
-      'Paint until it casts a shadow.', 'Gold is laid by hand.', 'Let the ink fall where it wants.',
-      'Paper can learn to dance.', 'Every sky is a mood.', 'Every work is the only one.',
-    ],
   },
   de: {
     eyebrow: 'Originalgemälde aus Bayern',
@@ -28,16 +22,10 @@ const home = {
     description: 'Landschaften, Figuren, Blumen und abstrakte Werke, jedes von Hand gemalt und jedes ein Unikat.',
     collection: 'Zur Sammlung',
     enquiry: 'Private Anfrage',
-    practice: 'Wie sie malt',
-    convictions: 'Sechs Überzeugungen hinter jeder Leinwand',
-    principles: [
-      'Malen, bis es Schatten wirft.', 'Gold wird von Hand gelegt.', 'Die Tusche fallen lassen, wo sie will.',
-      'Papier kann tanzen lernen.', 'Jeder Himmel ist eine Stimmung.', 'Jedes Werk gibt es nur einmal.',
-    ],
   },
 };
 
-const heroSlugs = ['dance-among-the-stars', 'bavarian-deer', 'autumn-skyline'];
+const heroSlugs = ['autumn-in-the-alps', 'dance-among-the-stars', 'autumn-skyline', 'a-bath-in-gold'];
 
 export async function pageMetadata(props, lang = 'en') {
   const { artworks } = await readPublished();
@@ -77,13 +65,6 @@ export default async function Home(props, lang = 'en') {
     {artworks.length >= 5 && <ArtworkTicker lang={lang} works={artworks.map((art) => ({
       slug: art.slug, title: localizeArtwork(art, lang).title,
     }))} />}
-    <section className="shell section home-practice" aria-labelledby="home-practice-title">
-      <p className="eyebrow">{t.practice}</p>
-      <h2 id="home-practice-title">{t.convictions}</h2>
-      <ol>{t.principles.map((principle, index) => <li key={principle}>
-        <span aria-hidden="true">{["i", "ii", "iii", "iv", "v", "vi"][index]}</span>{principle}
-      </li>)}</ol>
-    </section>
     {featured.length > 0 && <section id="exhibition" className="shell section">
       <div className="section-head">
         <div><p className="eyebrow">{de ? 'DIE AUSSTELLUNG' : 'THE EXHIBITION'}</p><h2>{de ? 'Ausgewählte Werke' : 'Selected works'}</h2></div>

@@ -1,3 +1,4 @@
+import ArtworkZoom from '../artwork-zoom';
 import PaintingImage from '../artwork-image';
 import { galleryEmail } from '../../lib/site';
 import './certificate.css';
@@ -47,7 +48,9 @@ export default function Certificate({ lang, artwork }) {
     </header>
     <div className="certificate-content">
       {artwork && <figure className="certificate-art">
-        <PaintingImage src={artwork.src + '?size=thumb'} alt={t.alt} width={artwork.width} height={artwork.height} lang={lang} />
+        <ArtworkZoom art={{ ...artwork, title: t.title, alt: t.alt }} lang={lang} openOnImage className="inline-artwork-viewer">
+          <PaintingImage src={artwork.src + '?size=thumb'} alt={t.alt} width={artwork.width} height={artwork.height} lang={lang} />
+        </ArtworkZoom>
       </figure>}
       <div className="certificate-details">
         <div className="certificate-work-heading">

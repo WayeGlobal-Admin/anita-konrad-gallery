@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import ArtworkImage from './artwork-image';
+import ArtworkZoom from './artwork-zoom';
 import { artworkPath } from '../lib/site';
 import { localPath } from '../lib/language';
 
@@ -17,10 +18,11 @@ export default function HeroArtwork({ works, lang }) {
 
   useEffect(() => {
     if (!canRotate) return;
+    const hover = window.matchMedia('(hover: hover)');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const timer = window.setInterval(() => {
       const element = figure.current;
-      if (motion.matches || document.hidden || element.matches(':focus-within')) return;
+      if (motion.matches || document.hidden || element.matches(':focus-within') || (hover.matches && element.matches(':hover'))) return;
       setActive((index) => (index + 1) % works.length);
     }, rotationDelay);
     return () => window.clearInterval(timer);
@@ -28,11 +30,13 @@ export default function HeroArtwork({ works, lang }) {
 
   return <figure className="hero-art" ref={figure}>
     <div className="hero-art-stage">
-      <Link className="hero-art-link" href={href} prefetch={false}>
-        <ArtworkImage src={art.src} alt={art.alt || art.title} width={art.width} height={art.height}
-          preload={art === works[0]} loading={art === works[0] ? undefined : 'eager'}
-          sizes="(max-width: 760px) 90vw, 55vw" lang={lang} />
-      </Link>
+      <ArtworkZoom art={art} lang={lang} key={art.slug} className="hero-art-viewer">
+        <Link className="hero-art-link" href={href} prefetch={false}>
+          <ArtworkImage src={art.src} alt={art.alt || art.title} width={art.width} height={art.height}
+            preload={art === works[0]} loading={art === works[0] ? undefined : 'eager'}
+            sizes="(max-width: 760px) 90vw, 55vw" lang={lang} />
+        </Link>
+      </ArtworkZoom>
     </div>
   </figure>;
 }

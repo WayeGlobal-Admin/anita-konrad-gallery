@@ -89,56 +89,25 @@ function Inspection({ art, lang, text }) {
   </>;
 }
 
-export default function ArtworkZoom({ art, lang, openOnImage = false, children }) {
+export default function ArtworkZoom({ art, lang, openOnImage = false, className = '', children }) {
   const dialog = useRef(null);
-  const loupe = useRef(null);
   const [opened, setOpened] = useState(false);
-  const [requested, setRequested] = useState(false);
-  const [ready, setReady] = useState(false);
   const text = labels[lang];
   const caption = `${text.open}: ${art.title}`;
 
-  function hideLoupe() {
-    delete loupe.current.dataset.active;
-  }
-
-  function follow(event) {
-    const image = event.target;
-    if (event.pointerType === 'touch' || !(image instanceof HTMLImageElement) || !image.complete || !image.naturalWidth) {
-      hideLoupe();
-      return;
-    }
-
-    const area = event.currentTarget.getBoundingClientRect();
-    const bounds = image.getBoundingClientRect();
-    const mask = loupe.current;
-    mask.style.left = `${bounds.left - area.left}px`;
-    mask.style.top = `${bounds.top - area.top}px`;
-    mask.style.height = `${bounds.height}px`;
-    mask.style.setProperty('--loupe-image-width', `${bounds.width}px`);
-    mask.style.setProperty('--loupe-x', `${event.clientX - bounds.left}px`);
-    mask.style.setProperty('--loupe-y', `${event.clientY - bounds.top}px`);
-    mask.dataset.active = '';
-    if (!requested) setRequested(true);
-  }
-
   function open() {
-    hideLoupe();
     setOpened(true);
     dialog.current.showModal();
   }
 
   return <>
-    <div className="artwork-viewer" style={zoomStyle} onPointerMove={follow} onPointerLeave={hideLoupe}>
+    <div className={["artwork-viewer", className].filter(Boolean).join(" ")}>
       {openOnImage ? <button className="artwork-zoom-picture" type="button" aria-label={caption} aria-haspopup="dialog" onClick={open}>
         {children}<span className="artwork-zoom-icon"><MagnifierIcon /></span>
       </button> : <>
         {children}
         <button className="artwork-zoom-icon" type="button" aria-label={caption} aria-haspopup="dialog" onClick={open}><MagnifierIcon /></button>
       </>}
-      <div className="artwork-loupe" ref={loupe} data-ready={ready || undefined} aria-hidden="true">
-        <div className="artwork-loupe-glass">{requested && <img src={art.src} alt="" draggable={false} onLoad={() => setReady(true)} />}</div>
-      </div>
     </div>
     <dialog className="artwork-inspector" ref={dialog} style={zoomStyle} aria-label={art.title} onClose={() => setOpened(false)}>
       <header className="artwork-inspector-header">

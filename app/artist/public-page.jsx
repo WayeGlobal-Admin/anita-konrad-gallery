@@ -1,3 +1,4 @@
+import ArtworkZoom from '../artwork-zoom';
 import Image from 'next/image';
 import portrait from '../../public/Anita Konrad.jpeg';
 import { alternates } from '../../lib/language';
@@ -54,8 +55,11 @@ export default function Artist(props, lang = 'en') {
     <section className="artist-profile" aria-labelledby="artist-name">
       <figure className="artist-figure">
         <div className="artist-mount">
-          <Image className="artist-portrait" src={portrait} alt={t.portraitAlt} preload
+          <ArtworkZoom lang={lang} openOnImage className="inline-artwork-viewer"
+            art={{ title: 'Anita Konrad', src: portrait.src, alt: t.portraitAlt, width: portrait.width, height: portrait.height }}>
+            <Image className="artist-portrait" src={portrait} alt={t.portraitAlt} preload
             sizes="(max-width: 390px) 74vw, (max-width: 700px) 288px, (max-width: 1200px) 29vw, 390px" placeholder="blur" />
+          </ArtworkZoom>
         </div>
         <figcaption className="artist-caption">
           <p id="artist-name">Anita Konrad</p>
