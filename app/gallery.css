@@ -637,13 +637,27 @@ dd { margin: 0; }
   grid-template-rows: minmax(0, 1fr);
   place-items: center;
 }
-.hero-art-link { display: block; width: fit-content; max-width: 100%; }
+/* Each slide reserves its painting's exact shape before the image loads (--art-ratio is set inline). */
+.hero-art-stage > .hero-art-frame { grid-area: 1 / 1; }
+.hero-art-link { display: block; width: 100%; }
 /* The caption sits directly under the painting and spans its width. */
-.hero-art-frame { display: grid; width: fit-content; max-width: 100%; }
-.hero-art-link img { width: auto; height: auto; max-height: calc(var(--hero-stage-height) - 48px); object-fit: contain; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .04); }
+.hero-art-frame { display: grid; width: min(100%, calc((var(--hero-stage-height) - 48px) * var(--art-ratio, .75))); }
+.hero-art-link .artwork-image { display: block; width: 100%; aspect-ratio: var(--art-ratio, .75); }
+.hero-art-link .artwork-skeleton { border-radius: 0; }
+.hero-art-link img { width: 100%; height: auto; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255, 255, 255, .04); }
 :root[data-theme="light"] .hero-art-link img { box-shadow: 0 34px 70px -30px rgba(60, 45, 25, .45), 0 0 0 1px rgba(0, 0, 0, .05); }
 .hero-art-caption { display: flex; justify-content: space-between; gap: 12px; margin-top: 14px; font-size: 14px; color: var(--dim); }
 .hero-art-caption b { font: italic 400 19px/1.3 var(--serif); color: var(--ink); }
+/* Crossfade between paintings: the new one settles in while the old one fades away. */
+.hero-art-frame[data-state="enter"] { animation: hero-art-enter 1.1s cubic-bezier(.22, .8, .26, 1) both; }
+.hero-art-frame[data-state="leave"] { animation: hero-art-leave 1.1s ease both; pointer-events: none; }
+.hero-art-frame[data-state="enter"] .hero-art-caption { animation: hero-art-caption .9s .25s ease both; }
+@keyframes hero-art-enter { from { opacity: 0; transform: scale(1.025); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes hero-art-leave { from { opacity: 1; } to { opacity: 0; transform: scale(.985); } }
+@keyframes hero-art-caption { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-art-frame[data-state] , .hero-art-frame[data-state] .hero-art-caption { animation: none; }
+}
 @media (max-width: 760px) {
   .hero-art-stage { --hero-stage-height: clamp(320px, 108vw, 565px); }
 }

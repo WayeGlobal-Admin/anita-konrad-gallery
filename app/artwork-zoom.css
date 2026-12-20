@@ -92,7 +92,7 @@ body:has(.artwork-inspector[open]) { overflow: hidden; }
 
 .artwork-inspector-help { margin-top: 10px; text-align: center; font-size: .84rem; color: var(--muted); }
 
-.hero-art-viewer { width: fit-content; max-width: 100%; }
+.hero-art-viewer { width: 100%; }
 .inline-artwork-viewer .artwork-zoom-picture { display: block; padding: 0; background: transparent; }
 .inline-artwork-viewer .artwork-zoom-picture img { width: 100%; max-height: none; box-shadow: none; }
 .inline-artwork-viewer .artwork-zoom-icon { inset-block-start: 5px; inset-inline-end: 5px; }
