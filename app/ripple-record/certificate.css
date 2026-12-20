@@ -1,112 +1,118 @@
+/*
+  One design for every screen: the certificate keeps its layout and scales with its own width.
+  Sizes are in cqi (1% of the certificate's width), measured against the 814px reference.
+  Small text never drops below 7px, so it stays legible on phones.
+*/
+.certificate-scale {
+  container-type: inline-size;
+  width: min(100%, 1123px);
+  margin-inline: auto;
+}
 .ripple-certificate {
   --certificate-ink: #25221d;
-  --certificate-muted: #645c4f;
+  --certificate-muted: #6b6356;
   --certificate-gold: #8a734c;
-  --certificate-line: #d6c9af;
+  --certificate-line: #ddd1ba;
+  --certificate-small: max(7px, 1.12cqi);
+  --certificate-text: max(7.5px, 1.25cqi);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  width: min(100%, 1123px);
-  min-height: min(74vw, 794px);
-  margin-inline: auto;
-  padding: clamp(25px, 5.7%, 72px);
+  /* The reference's proportions as a minimum; it grows if the text needs more room. */
+  min-height: calc(100cqi * 576 / 814);
+  padding: 5.6cqi 6.6cqi 5.2cqi;
   background: #faf7ef;
   color: var(--certificate-ink);
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1.55;
   box-shadow: 0 18px 50px #0006;
   color-scheme: light;
 }
+:root[data-theme="light"] .ripple-certificate { box-shadow: 0 18px 50px #5a462a33, 0 0 0 1px #0000000d; }
 .ripple-certificate::before {
   content: '';
   position: absolute;
-  inset: 2%;
-  border: 4px double var(--certificate-line);
+  inset: 1.6cqi;
+  border: max(3px, .45cqi) double var(--certificate-line);
   pointer-events: none;
   z-index: -1;
 }
 .certificate-ripples {
   position: absolute;
   z-index: -1;
-  inset: 20% 0 auto auto;
-  width: min(38%, 360px);
-  aspect-ratio: 1;
-  transform: translateX(30%);
+  width: 32cqi;
+  height: 32cqi;
+  left: calc(94.6% - 16cqi);
+  top: calc(44.8% - 16cqi);
+  fill: none;
+  stroke: #c3ad82;
+  stroke-width: 1;
+  opacity: .8;
   pointer-events: none;
-  background: repeating-radial-gradient(circle closest-side, transparent 0 24%, #a58c5570 24.1% 24.55%, transparent 24.7% 42%, #aa966955 42.1% 42.55%, transparent 42.7% 60%, #aa966950 60.1% 60.55%, transparent 60.7% 79%, #aa966945 79.1% 79.55%, transparent 79.7% 98%, #aa966945 98.1% 98.55%, transparent 98.7% 100%);
 }
 .certificate-header, .certificate-footer {
   display: flex;
   justify-content: space-between;
   align-items: end;
-  gap: 16px;
-  font-size: clamp(.72rem, 1.2vw, .9rem);
+  gap: 2cqi;
+  font-size: var(--certificate-small);
   color: var(--certificate-muted);
 }
-.certificate-header { border-bottom: 1px solid var(--certificate-line); padding-bottom: clamp(12px, 2vw, 24px); }
+.certificate-header { border-bottom: 1px solid var(--certificate-line); padding-bottom: 2.1cqi; }
+.certificate-header > div, .certificate-footer > div { min-width: 0; }
 .certificate-header > :last-child, .certificate-footer > :last-child { text-align: end; }
-.certificate-header h1, .certificate-details h2 { letter-spacing: -.035em; color: var(--certificate-ink); }
-.certificate-header h1 { font-size: clamp(2.3rem, 5.2vw, 4.2rem); }
-.certificate-subtitle, .certificate-columns h3 { font: italic clamp(1rem, 1.75vw, 1.35rem)/1.25 var(--serif); color: var(--certificate-gold); }
-.certificate-content { display: grid; grid-template-columns: minmax(0, .37fr) minmax(0, 1fr); align-items: start; gap: clamp(18px, 4vw, 48px); padding-block: clamp(16px, 2.5vw, 32px) 30px; }
-.certificate-art { padding: clamp(5px, .9vw, 12px); background: #fffefa; box-shadow: 0 5px 15px #3a2b2038; }
+.certificate-header h1, .certificate-details h2 { color: var(--certificate-ink); letter-spacing: 0; }
+.certificate-header h1 { margin-top: .5cqi; font-size: max(20px, 5.1cqi); line-height: 1; }
+.certificate-subtitle { margin-bottom: .2cqi; font: italic max(10px, 1.8cqi)/1.25 var(--serif); color: var(--certificate-gold); }
+
+.certificate-content {
+  display: grid;
+  grid-template-columns: 22.6cqi minmax(0, 1fr);
+  align-items: start;
+  gap: 4.4cqi;
+  padding-top: 2.7cqi;
+}
+.certificate-art { overflow: hidden; padding: .85cqi; background: #fffefa; box-shadow: 0 1.2cqi 2.6cqi #3a2b2040; }
 .certificate-art img { display: block; width: 100%; height: auto; }
-.certificate-details { grid-column: 2; min-width: 0; }
-.certificate-details h2 { font-size: clamp(1.65rem, 3.6vw, 3.55rem); }
-.certificate-medium, .certificate-fields dt { color: var(--certificate-muted); }
-.certificate-medium { margin-block: 4px 14px; font-size: clamp(.75rem, 1.4vw, .95rem); }
-.certificate-columns, .certificate-fields { display: grid; gap: 14px 20px; font-size: clamp(.78rem, 1.42vw, .97rem); }
-.certificate-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.certificate-columns h3 { margin-bottom: 5px; letter-spacing: 0; }
-.certificate-fields { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--certificate-line); margin: 18px 0 0; padding-top: 12px; }
+.certificate-details { min-width: 0; }
+.certificate-details h2 { font-size: max(15px, 3.3cqi); line-height: 1.1; }
+.certificate-medium { margin-top: .5cqi; font-size: var(--certificate-text); color: var(--certificate-muted); }
+.certificate-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.4cqi;
+  margin-top: 2.2cqi;
+  font-size: var(--certificate-text);
+  line-height: 1.65;
+}
+.certificate-columns h3 { margin-bottom: .9cqi; font: italic max(10px, 1.75cqi)/1.2 var(--serif); color: var(--certificate-gold); letter-spacing: 0; }
+.certificate-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2cqi;
+  margin: 2.4cqi 0 0;
+  padding-top: 1.7cqi;
+  border-top: 1px solid var(--certificate-line);
+}
 .certificate-fields div { display: block; border: 0; padding: 0; }
-.certificate-fields dt { font-size: .85em; font-weight: 400; }
-.certificate-footer { margin-top: auto; }
-.certificate-signature { width: min(100%, 280px); padding-block: 3px 5px; border-top: 1px solid var(--certificate-gold); font: clamp(1.28rem, 2.9vw, 2.6rem)/1.15 var(--script); color: var(--certificate-gold); }
+.certificate-fields dt { font-size: var(--certificate-small); color: var(--certificate-muted); }
+.certificate-fields dd { margin: .3cqi 0 0; font-size: max(8px, 1.4cqi); }
+
+.certificate-footer { margin-top: auto; padding-top: 3cqi; }
+.certificate-signature {
+  width: min(100%, 25.3cqi);
+  margin-bottom: .9cqi;
+  padding-top: .2cqi;
+  border-top: 1px solid var(--certificate-gold);
+  font: max(13px, 3.1cqi)/1.15 var(--script);
+  color: var(--certificate-gold);
+}
+.ripple-certificate a { overflow-wrap: anywhere; }
 .ripple-certificate a:focus-visible { outline-color: var(--certificate-gold); }
+
 @media (max-width: 640px) {
   .ripple-page { width: calc(100% - 24px); padding-top: 25px; }
-  .ripple-certificate { padding: clamp(19px, 5.5vw, 32px); }
-  .ripple-certificate::before { inset: 7px; }
-  .certificate-ripples { inset-block-start: 18%; width: 48%; opacity: .62; }
-  .certificate-header, .certificate-footer {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 8px;
-    font-size: .82rem;
-    line-height: 1.5;
-  }
-  .certificate-header > :last-child, .certificate-footer > :last-child { text-align: start; }
-  .certificate-header h1 { font-size: clamp(2.45rem, 9vw, 3.4rem); line-height: .95; }
-  .certificate-subtitle { font-size: 1.1rem; }
-  .certificate-content {
-    grid-template-columns: minmax(0, .65fr) minmax(0, 1fr);
-    align-items: center;
-    gap: 17px 13px;
-    padding-block: 17px 24px;
-  }
-  .certificate-details { display: contents; }
-  .certificate-art { grid-column: 1; grid-row: 1; padding: 5px; }
-  .certificate-work-heading { grid-column: 2; grid-row: 1; min-width: 0; }
-  .certificate-content:not(:has(.certificate-art)) .certificate-work-heading { grid-column: 1 / -1; }
-  .certificate-details h2 { font-size: clamp(1.45rem, 5.8vw, 2.2rem); overflow-wrap: anywhere; }
-  .certificate-medium { margin-block: 6px 0; font-size: .88rem; line-height: 1.4; }
-  .certificate-columns, .certificate-fields { grid-column: 1 / -1; overflow-wrap: anywhere; }
-  .certificate-columns {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 13px;
-    font-size: .95rem;
-    line-height: 1.55;
-  }
-  .certificate-columns h3 { font-size: 1.28rem; }
-  .certificate-fields {
-    gap: 8px;
-    margin: 0;
-    padding-top: 11px;
-    font-size: .84rem;
-    line-height: 1.35;
-  }
-  .certificate-footer { gap: 14px; }
-  .certificate-footer a { overflow-wrap: anywhere; }
-  .certificate-signature { font-size: clamp(1.45rem, 5.75vw, 2rem); }
 }

@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import LanguageSwitch from './language-switch';
+import ThemeToggle from './theme-toggle';
 import { useLayoutEffect, useRef } from 'react';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { localPath, nav } from '../lib/language';
@@ -60,6 +61,9 @@ export default function Navigation({ lang }) {
         </Link>
       ))}
     </nav>
-    {switchable && <LanguageSwitch lang={lang} path={base} query={query} />}
+    <div className="header-tools">
+      {switchable && <LanguageSwitch lang={lang} path={base} query={query} />}
+      <ThemeToggle lang={lang} />
+    </div>
   </>;
 }

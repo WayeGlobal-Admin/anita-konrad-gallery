@@ -6,69 +6,71 @@ import './certificate.css';
 const certificate = {
   en: {
     subtitle: 'Certificate of authenticity and contribution',
-    title: 'Dance Among the Stars',
+    title: 'Weightless',
     medium: 'Tissue paper, acrylic and pearlescent paint on canvas',
-    work: 'The work',
-    workCopy: 'This painting was made by my own hand. It is a unique original, signed on the canvas, and it will not be reproduced as an edition.',
-    ripple: 'The ripple',
-    rippleCopy: "Thirty percent of this sale is given to children in Uganda through [Uganda partner name] and to the MAIA Women’s Foundation in Tamil Nadu, India.",
-    labels: ['Collector', 'Handed over', 'Reference'],
-    placeholders: ['[Collector name]', '[Date]'],
+    work: 'Authenticity',
+    workCopy: 'This certifies that the painting described here is an original work by Anita Konrad, created and signed by the artist.',
+    ripple: 'Contribution',
+    rippleCopy: 'Thirty percent of the proceeds from this sale support the Uganda One Kids Foundation and the MAIA Women’s Foundation in Tamil Nadu, India.',
+    labels: ['Collector', 'Handed over', 'Certificate No.'],
+    values: ['[Collector name]', '[Date]', 'AK001'],
     signature: 'Signed by the artist at handover',
     issuer: 'Issued by Waye Global LLC on behalf of Anita Konrad',
     sample: 'Sample',
-    number: 'No. RR 001',
-    alt: 'Dance Among the Stars by Anita Konrad',
+    number: 'No. AK001',
+    alt: 'Weightless by Anita Konrad',
   },
   de: {
     subtitle: 'Echtheits- und Beitragszertifikat',
-    title: 'Tanz zwischen den Sternen',
+    title: 'Schwerelos',
     medium: 'Seidenpapier, Acryl- und Perlglanzfarbe auf Leinwand',
-    work: 'Das Werk',
-    workCopy: 'Dieses Gemälde habe ich von Hand geschaffen. Es ist ein Einzelstück, auf der Leinwand signiert und wird nicht als Edition vervielfältigt.',
-    ripple: 'Der Beitrag',
-    rippleCopy: 'Dreißig Prozent des Verkaufserlöses kommen Kindern in Uganda über [Name der Partnerorganisation in Uganda] und der MAIA Women’s Foundation in Tamil Nadu, Indien, zugute.',
-    labels: ['Sammler/in', 'Übergeben am', 'Werknummer'],
-    placeholders: ['[Name]', '[Datum]'],
-    signature: 'Bei der Übergabe von der Künstlerin zu unterzeichnen',
+    work: 'Echtheit',
+    workCopy: 'Hiermit wird bestätigt, dass das hier beschriebene Gemälde ein Originalwerk von Anita Konrad ist, von der Künstlerin geschaffen und signiert.',
+    ripple: 'Beitrag',
+    rippleCopy: 'Dreißig Prozent des Erlöses aus diesem Verkauf unterstützen die Uganda One Kids Foundation und die MAIA Women’s Foundation in Tamil Nadu, Indien.',
+    labels: ['Sammler/in', 'Übergeben am', 'Zertifikat-Nr.'],
+    values: ['[Name]', '[Datum]', 'AK001'],
+    signature: 'Bei der Übergabe von der Künstlerin signiert',
     issuer: 'Ausgestellt von Waye Global LLC im Auftrag von Anita Konrad',
     sample: 'Muster',
-    number: 'Nr. RR 001',
-    alt: 'Tanz zwischen den Sternen von Anita Konrad',
+    number: 'Nr. AK001',
+    alt: 'Schwerelos von Anita Konrad',
   },
 };
 
 export default function Certificate({ lang, artwork }) {
   const t = certificate[lang];
-  return <article className="ripple-certificate" aria-labelledby="certificate-title">
-    <span className="certificate-ripples" aria-hidden="true" />
-    <header className="certificate-header">
-      <div><p>Anita Konrad</p><h1 id="certificate-title">Ripple Record</h1></div>
-      <div><p className="certificate-subtitle">{t.subtitle}</p><p>{t.number} · {t.sample}</p></div>
-    </header>
-    <div className="certificate-content">
-      {artwork && <figure className="certificate-art">
-        <ArtworkZoom art={{ ...artwork, title: t.title, alt: t.alt }} lang={lang} openOnImage className="inline-artwork-viewer">
-          <PaintingImage src={artwork.src + '?size=thumb'} alt={t.alt} width={artwork.width} height={artwork.height} lang={lang} />
-        </ArtworkZoom>
-      </figure>}
-      <div className="certificate-details">
-        <div className="certificate-work-heading">
+  return <div className="certificate-scale">
+    <article className="ripple-certificate" aria-labelledby="certificate-title">
+      <svg className="certificate-ripples" viewBox="0 0 100 100" aria-hidden="true">
+        {[13.8, 23.8, 32.7, 41.5, 49.6].map((r) => <circle key={r} cx="50" cy="50" r={r} vectorEffect="non-scaling-stroke" />)}
+      </svg>
+      <header className="certificate-header">
+        <div><p>Anita Konrad</p><h1 id="certificate-title">Ripple Record</h1></div>
+        <div><p className="certificate-subtitle">{t.subtitle}</p><p>{t.number}</p></div>
+      </header>
+      <div className="certificate-content">
+        {artwork && <figure className="certificate-art">
+          <ArtworkZoom art={{ ...artwork, title: t.title, alt: t.alt }} lang={lang} openOnImage className="inline-artwork-viewer">
+            <PaintingImage src={artwork.src + '?size=thumb'} alt={t.alt} width={artwork.width} height={artwork.height} lang={lang} />
+          </ArtworkZoom>
+        </figure>}
+        <div className="certificate-details">
           <h2>{t.title}</h2>
           <p className="certificate-medium">{t.medium}</p>
+          <div className="certificate-columns">
+            <section><h3>{t.work}</h3><p>{t.workCopy}</p></section>
+            <section><h3>{t.ripple}</h3><p>{t.rippleCopy}</p></section>
+          </div>
+          <dl className="certificate-fields">
+            {t.labels.map((label, i) => <div key={label}><dt>{label}</dt><dd>{t.values[i]}</dd></div>)}
+          </dl>
         </div>
-        <div className="certificate-columns">
-          <section><h3>{t.work}</h3><p>{t.workCopy}</p></section>
-          <section><h3>{t.ripple}</h3><p>{t.rippleCopy}</p></section>
-        </div>
-        <dl className="certificate-fields">
-          {t.labels.map((label, i) => <div key={label}><dt>{label}</dt><dd>{t.placeholders[i] || 'AK 001'}</dd></div>)}
-        </dl>
       </div>
-    </div>
-    <footer className="certificate-footer">
-      <div><p className="certificate-signature">Anita Konrad</p><p>{t.signature}</p></div>
-      <div><p>{t.issuer}</p><p><a href={'mailto:' + galleryEmail}>{galleryEmail}</a> · {t.sample}</p></div>
-    </footer>
-  </article>;
+      <footer className="certificate-footer">
+        <div><p className="certificate-signature">Anita Konrad</p><p>{t.signature}</p></div>
+        <div><p>{t.issuer}</p><p><a href={'mailto:' + galleryEmail}>{galleryEmail}</a> · {t.sample}</p></div>
+      </footer>
+    </article>
+  </div>;
 }

@@ -1,8 +1,10 @@
 import { Suspense } from 'react';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { description, name, origin } from '../lib/site';
 import { localPath } from '../lib/language';
 import Navigation from './navigation';
+import { themeScript } from '../lib/theme';
 import './gallery.css';
 
 export const metadata = {
@@ -16,9 +18,12 @@ function Brand({ lang }) {
   return <a className="brand" href={localPath('/', lang)}>Anita Konrad<span>{lang === 'de' ? 'KUNSTGALERIE' : 'ART GALLERY'}</span></a>;
 }
 
-export default function GalleryLayout({ children, lang }) {
-  return <html lang={lang} translate="no" className="notranslate">
+export default async function GalleryLayout({ children, lang }) {
+  // The CSP only lets inline scripts with this request's nonce run (see proxy.js).
+  const nonce = (await headers()).get('x-gallery-nonce') || undefined;
+  return <html lang={lang} translate="no" className="notranslate" suppressHydrationWarning>
     <head>
+      <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript }} />
       <meta name="google" content="notranslate" />
       <link rel="describedby" href="/llms.txt" />
       <link rel="sitemap" type="application/xml" href="/sitemap.xml" />

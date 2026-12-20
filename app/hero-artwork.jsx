@@ -5,7 +5,7 @@ import Link from 'next/link';
 import ArtworkImage from './artwork-image';
 import ArtworkZoom from './artwork-zoom';
 import { artworkPath } from '../lib/site';
-import { localPath } from '../lib/language';
+import { categoryName, localPath } from '../lib/language';
 
 const rotationDelay = 8000;
 
@@ -28,8 +28,9 @@ export default function HeroArtwork({ works, lang }) {
     return () => window.clearInterval(timer);
   }, [canRotate, works.length]);
 
-  return <figure className="hero-art" ref={figure}>
+  return <div className="hero-art" ref={figure}>
     <div className="hero-art-stage">
+      <figure className="hero-art-frame">
       <ArtworkZoom art={art} lang={lang} key={art.slug} className="hero-art-viewer">
         <Link className="hero-art-link" href={href} prefetch={false}>
           <ArtworkImage src={art.src} alt={art.alt || art.title} width={art.width} height={art.height}
@@ -37,6 +38,8 @@ export default function HeroArtwork({ works, lang }) {
             sizes="(max-width: 760px) 90vw, 55vw" lang={lang} />
         </Link>
       </ArtworkZoom>
+      <figcaption className="hero-art-caption"><b>{art.title}</b>{art.category && <span>{categoryName(art.category, lang)}</span>}</figcaption>
+      </figure>
     </div>
-  </figure>;
+  </div>;
 }

@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import { useCallback, useState } from 'react';
 
-function ImageWithPlaceholder({ src, alt, width, height, sizes, preload, loading, lang }) {
+function ImageWithPlaceholder({ src, srcSet, alt, width, height, sizes, preload, loading, lang }) {
   const [status, setStatus] = useState('loading');
   const observeImage = useCallback((image) => {
     if (image?.complete && image.currentSrc) setStatus(image.naturalWidth ? 'ready' : 'error');
@@ -16,7 +16,10 @@ function ImageWithPlaceholder({ src, alt, width, height, sizes, preload, loading
 
   return (
     <span className="artwork-image" data-image-state={status}>
-      {width && height ? (
+      {srcSet ? (
+        <img src={src} srcSet={srcSet} sizes={sizes} alt={alt} width={width} height={height}
+          loading={loading || 'lazy'} decoding="async" {...handlers} />
+      ) : width && height ? (
         <Image src={src} alt={alt} width={width} height={height} sizes={sizes}
           preload={preload} loading={loading} unoptimized {...handlers} />
       ) : (
