@@ -72,9 +72,5 @@ export default async function Home(props, lang = 'en') {
       </div>
       <div className="grid">{featured.map((art) => <Card lang={lang} art={art} key={art.slug} />)}</div>
     </section>}
-    <section id="artist" className="artist"><div className="shell section artist-inner">
-      <p className="eyebrow">{de ? 'ÜBER DIE KÜNSTLERIN' : 'ABOUT THE ARTIST'}</p>
-      <div><h2>Anita Konrad</h2><Link className="text-link" href={localPath('/artist', lang)}>{de ? 'Über die Künstlerin' : 'About the artist'}</Link></div>
-    </div></section>
   </>;
 }

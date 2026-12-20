@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1797780776872,
+  "projectRoot": "E:\\waive\\anita-konrad-gallery",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.5.0",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.2.8",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.8",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npm run build",
+    "testCommand": "npm test",
+    "lintCommand": null,
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "test": "node --test"
+    }
+  },
+  "conventions": {
+    "namingStyle": "camelCase",
+    "importStyle": "ES modules",
+    "testPattern": null,
+    "fileOrganization": null
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "app",
+      "lib",
+      "public",
+      "test"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "app": {
+      "path": "app",
+      "purpose": "Application code",
+      "fileCount": 13,
+      "lastAccessed": 1797780776830,
+      "keyFiles": [
+        "artwork-image.jsx",
+        "artwork-ticker.jsx",
+        "artwork-zoom.css",
+        "artwork-zoom.jsx",
+        "gallery-layout.jsx"
+      ]
+    },
+    "Archiv": {
+      "path": "Archiv",
+      "purpose": null,
+      "fileCount": 21,
+      "lastAccessed": 1797780776830,
+      "keyFiles": [
+        "Art by Anita Konrad.docx",
+        "gemaelde_1_blumen_50x70.jpg",
+        "gemaelde_1_dragon_50x70.jpg",
+        "gemaelde_1_flowers_50x70.jpg",
+        "gemaelde_1_see_70x100.jpg"
+      ]
+    },
+    "lib": {
+      "path": "lib",
+      "purpose": "Library code",
+      "fileCount": 10,
+      "lastAccessed": 1797780776838,
+      "keyFiles": [
+        "artwork-german.js",
+        "artwork-notice.json",
+        "catalog.json",
+        "enquiries.js",
+        "enquiry-terms.js"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 2,
+      "lastAccessed": 1797780776839,
+      "keyFiles": [
+        "Anita Konrad.jpeg",
+        "googleab572cf51c6d90ff.html"
+      ]
+    },
+    "seed-images": {
+      "path": "seed-images",
+      "purpose": null,
+      "fileCount": 52,
+      "lastAccessed": 1797780776839,
+      "keyFiles": [
+        "a-bath-in-gold.webp",
+        "a-symbol-of-freedom.webp",
+        "abstract-blossom.webp",
+        "autumn-in-the-alps.webp",
+        "autumn-skyline.webp"
+      ]
+    },
+    "test": {
+      "path": "test",
+      "purpose": "Test files",
+      "fileCount": 1,
+      "lastAccessed": 1797780776840,
+      "keyFiles": [
+        "catalog.test.mjs"
+      ]
+    },
+    "app\\api": {
+      "path": "app\\api",
+      "purpose": "API routes",
+      "fileCount": 0,
+      "lastAccessed": 1797780776841,
+      "keyFiles": []
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "app/public-page.jsx",
+      "accessCount": 1,
+      "lastAccessed": 1797780851523,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}
