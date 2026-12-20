@@ -1,3 +1,12 @@
+import { Fragment } from 'react';
+import { galleryEmail } from '../../lib/site';
+
+function linkEmail(text) {
+  return text.split(galleryEmail).map((part, index) => <Fragment key={index}>
+    {index > 0 && <a className="notice-email" href={'mailto:' + galleryEmail}>{galleryEmail}</a>}{part}
+  </Fragment>);
+}
+
 const sections = [
   ['The collection', 3],
   ['Original works and sources of inspiration', 4],
@@ -21,7 +30,7 @@ export default function ArtworkNotice({ terms, heading: Heading = 'h3' }) {
   const acknowledgements = body.slice(lastClause, -1);
 
   if (details.length !== 8 || acknowledgements.length !== 7 || acknowledgements.some((line) => !line.startsWith('- '))) {
-    return <div className="terms-text terms-plain" lang={terms.lang}>{terms.text}</div>;
+    return <div className="terms-text terms-plain" lang={terms.lang}>{linkEmail(terms.text)}</div>;
   }
 
   let offset = firstClause;
@@ -31,7 +40,7 @@ export default function ArtworkNotice({ terms, heading: Heading = 'h3' }) {
       <p className="muted">{languageNotice}</p>
       <dl className="notice-details">
         {details.map((label, index) => index % 2 === 0 && (
-          <div key={label}><dt>{label}</dt><dd>{details[index + 1]}</dd></div>
+          <div key={label}><dt>{label}</dt><dd>{linkEmail(details[index + 1])}</dd></div>
         ))}
       </dl>
     </header>
@@ -41,11 +50,11 @@ export default function ArtworkNotice({ terms, heading: Heading = 'h3' }) {
         offset += count;
         return <section key={heading} aria-labelledby={'notice-section-' + (index + 1)}>
           <Heading id={'notice-section-' + (index + 1)}>{index + 1}. {heading}</Heading>
-          {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-          {index === sections.length - 1 && <ul>{acknowledgements.map((item) => <li key={item}>{item.slice(2)}</li>)}</ul>}
+          {paragraphs.map((paragraph) => <p key={paragraph}>{linkEmail(paragraph)}</p>)}
+          {index === sections.length - 1 && <ul>{acknowledgements.map((item) => <li key={item}>{linkEmail(item.slice(2))}</li>)}</ul>}
         </section>;
       })}
     </div>
-    <footer className="notice-contact"><p>{body.at(-1)}</p></footer>
+    <footer className="notice-contact"><p>{linkEmail(body.at(-1))}</p></footer>
   </div>;
 }

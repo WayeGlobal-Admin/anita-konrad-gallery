@@ -67,7 +67,7 @@ function Inspection({ art, lang, text }) {
   return <>
     <div className="artwork-inspector-tools">
       <button type="button" onClick={() => setMagnified(!magnified)}>{magnified ? text.fit : text.zoom}</button>
-      <a className="text-link" href={art.src} target="_blank" rel="noreferrer">{text.original} <span className="link-arrow" aria-hidden="true" /></a>
+      <a className="text-link" href={art.src} target="_blank" rel="noreferrer">{text.original}</a>
     </div>
     <div className="artwork-pan" ref={surface} data-magnified={magnified || undefined} role="region"
       aria-label={text.region} aria-describedby={magnified ? instructions : undefined} tabIndex={magnified ? 0 : -1}

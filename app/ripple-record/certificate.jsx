@@ -50,8 +50,10 @@ export default function Certificate({ lang, artwork }) {
         <PaintingImage src={artwork.src + '?size=thumb'} alt={t.alt} width={artwork.width} height={artwork.height} lang={lang} />
       </figure>}
       <div className="certificate-details">
-        <h2>{t.title}</h2>
-        <p className="certificate-medium">{t.medium}</p>
+        <div className="certificate-work-heading">
+          <h2>{t.title}</h2>
+          <p className="certificate-medium">{t.medium}</p>
+        </div>
         <div className="certificate-columns">
           <section><h3>{t.work}</h3><p>{t.workCopy}</p></section>
           <section><h3>{t.ripple}</h3><p>{t.rippleCopy}</p></section>

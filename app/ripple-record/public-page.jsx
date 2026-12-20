@@ -39,6 +39,6 @@ export default async function RippleRecord(props, lang = 'en') {
         <ul>{t.causes.map(([title, text]) => <li key={title}><h3>{title}</h3><p>{text}</p></li>)}</ul>
       </div>
     </section>
-    <div className="ripple-close"><p>{t.closing}</p><Link className="button" href={localPath('/artworks', lang)}>{t.action} <span className="link-arrow" aria-hidden="true" /></Link></div>
+    <div className="ripple-close"><p>{t.closing}</p><Link className="button" href={localPath('/artworks', lang)}>{t.action}</Link></div>
   </div>;
 }

@@ -1,5 +1,4 @@
 .artwork-viewer { position: relative; min-width: 0; }
-.hero-art .artwork-viewer { width: fit-content; max-width: 100%; margin-inline: auto; }
 
 .artwork-zoom-picture {
   display: grid;

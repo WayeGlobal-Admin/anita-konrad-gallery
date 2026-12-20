@@ -4,6 +4,7 @@ import { enquiryTerms } from '../../lib/enquiry-terms';
 import { localizeArtwork } from '../../lib/artwork-german';
 import EnquiryForm from './form';
 import ArtworkNotice from './artwork-notice';
+import AcquisitionWorkflow from './acquisition-workflow';
 import { artworkLabel, artworkPath, galleryEmail } from '../../lib/site';
 
 const copy = {
@@ -23,9 +24,11 @@ export default async function Enquiry({ searchParams }, lang = 'en') {
   const selected = artworks.some((art) => art.slug === query.artwork) ? query.artwork : '';
   const t = copy[lang];
   const terms = enquiryTerms();
-  return <section className="shell section enquiry-page">
+  return <>
+    <AcquisitionWorkflow lang={lang} />
+    <section className="shell section enquiry-page">
     <div className="editorial">
-      <p className="eyebrow">{t.eyebrow}</p><h1>{t.title}</h1>
+      <p className="eyebrow">{t.eyebrow}</p><h2>{t.title}</h2>
       <p className="intro">{t.intro}</p>
       <div className="enquiry-address"><p className="eyebrow">{t.write}</p><a className="text-link" href={'mailto:' + galleryEmail}>{galleryEmail}</a></div>
     </div>
@@ -35,5 +38,6 @@ export default async function Enquiry({ searchParams }, lang = 'en') {
     })} selected={selected} termsVersion={terms.version}>
       <ArtworkNotice terms={terms} />
     </EnquiryForm>
-  </section>;
+    </section>
+  </>;
 }

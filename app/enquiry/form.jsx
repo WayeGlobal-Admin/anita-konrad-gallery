@@ -111,7 +111,7 @@ export default function EnquiryForm({ lang, works, selected, termsVersion, child
           <div><label htmlFor="enquiry-accept">{t.accept}</label>{' '}
             <button id="enquiry-terms-link" type="button" className="text-link" aria-haspopup="dialog" onClick={() => dialog.current.showModal()}>{t.terms}</button></div>
         </div>
-        <button className="button" type="submit">{t.prepare} <span className="link-arrow" aria-hidden="true" /></button>
+        <button className="button" type="submit">{t.prepare}</button>
         <small>{t.privacy}</small>
       </fieldset>
       {error && <p className="enquiry-feedback" role="alert">{error}</p>}
